@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5141ce">
+<title>果冻爆爆 · MAI ARCADE</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}body{--ink:#39267e;margin:0;min-height:100vh;min-height:100dvh;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:white;background:radial-gradient(ellipse at 75% 100%,#ba67ed 0%,transparent 55%),radial-gradient(ellipse at 12% 15%,#277de7 0%,transparent 65%),linear-gradient(#4936c6,#6942de 60%,#8c55ed);display:grid;place-items:center;overflow:hidden;padding:max(6px,env(safe-area-inset-top)) 0 max(6px,env(safe-area-inset-bottom))}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}#sky i{position:absolute;border-radius:50%;background:radial-gradient(ellipse 8% 4% at 29% 18%,#fff9 15%,transparent 100%),radial-gradient(circle at 52% 59%,transparent 42%,#c4fcff25 61%,#fff5 72%);box-shadow:inset 0 -4px 8px #ebcaff4a,inset 0 1px 2px #fff9;transform:rotate(-16deg)}#sky em,.spark{position:absolute;clip-path:polygon(50% 0%,63% 35%,100% 50%,63% 63%,50% 100%,36% 63%,0% 50%,36% 35%);background:#fff}
+main{width:min(94vw,456px,calc((100svh - 38px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .535));position:relative;container-type:inline-size;display:grid;gap:clamp(8px,1.75svh,18px)}header,footer,.panel,.ctrl,button,a,.stats{display:flex;align-items:center}header,footer,.panel{justify-content:space-between}
+button,a{appearance:none;-webkit-appearance:none;cursor:pointer;border:0;text-decoration:none;justify-content:center;padding:0;color:inherit;font:inherit;touch-action:manipulation}
+.ctrl{width:12cqw;height:12cqw;border-radius:38%;background:linear-gradient(165deg,#998aff,#6651da 75%);box-shadow:inset 0 1px 3px #ffffffce,inset 0 -3px 0 #5331b1,0 3px 6px #21116440;border:1px solid #e9ddff63}
+button:active,a:active{transform:translateY(2px)}:focus-visible{outline:3px solid #fff85d;outline-offset:3px}.ctrl svg{width:57%;margin-top:-2px}.ctrl path{stroke:currentColor;stroke-width:2.4;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h1{position:relative;margin:0;font-size:11.3cqw;line-height:1.3;font-weight:1000;letter-spacing:.04em;color:white;transform:rotate(-3deg);-webkit-text-stroke:1.1cqw #4f219b;paint-order:stroke fill;filter:drop-shadow(0 .95cqw #5420a8) drop-shadow(0 .36cqw 0 #fff8)}h1 span{color:#ffe668}
+.spark{width:4cqw;height:5cqw;left:-7cqw;top:3cqw;background:#ffe668}.spark:nth-child(2){left:auto;right:-6cqw;top:7cqw;width:3cqw;height:4cqw;background:white}
+.panel{position:relative;background:linear-gradient(155deg,#fff,#f3ecff);border-radius:5.3cqw;box-shadow:inset 0 -.9cqw #d7c5ff,0 1.4cqw 0 #40269340,0 4px 20px #2a16853b;color:var(--ink);padding:2.8cqw 1.4cqw 3.4cqw;text-align:center;height:20cqw}
+.stats{gap:1cqw;flex-flow:column;width:33%;font-size:3.4cqw;letter-spacing:.08em;font-weight:750;color:#785ba7;line-height:1.1}
+.stats+div{border-left:1.5px solid #d9cef0}.stats strong{font:1000 7.5cqw/1.1 "Arial Rounded MT Bold","Arial Black",Arial,sans-serif;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#score{color:#7544e4}#moves{color:#ef3678}.stats span{display:flex;gap:1cqw;align-items:center}.stats svg{width:4cqw;height:4cqw}
+.board{padding:1.9cqw;border-radius:6cqw;background:linear-gradient(155deg,#32217fe0,#3b1675e0);box-shadow:0 0 0 .58cqw #ecd9ff7a,inset 0 1cqw 1cqw #23095684,0 2.4cqw 0 #42229d73,0 3cqw 7cqw #15004550;position:relative}
+canvas{display:block;touch-action:none}#game{width:100%;aspect-ratio:6/7;cursor:pointer;border-radius:4cqw}#fx{position:absolute;width:120%;height:118%;left:-10%;top:-9%;pointer-events:none}footer{padding:1cqw 0 0 1cqw;gap:2cqw;text-shadow:0 2px 2px #43239882}#star{width:11cqw;transform:rotate(-10deg)}.tips{flex:1;font-weight:600;font-size:3.7cqw;line-height:1.6}.tips b{color:#ffef80}.tips div+div{font-size:3.35cqw;color:#efe7ff}#restart{width:11cqw;height:11cqw}
+#modal{position:fixed;inset:0;background:#2114519e;backdrop-filter:blur(6px);display:grid;place-items:center;z-index:3}#modal[hidden],[hidden]{display:none!important}
+.sheet{width:min(86vw,355px);border-radius:34px;padding:30px 23px;box-shadow:inset 0 -6px 0 #d1bdfb,0 8px 0 #4823838c;background:#fffafd;text-align:center;color:var(--ink)}h2{margin:0;font-weight:900;font-size:29px}.sheet p{margin:16px 0;font-size:15px;line-height:1.65}.sheet b{display:block;font-size:44px;color:#7843dc}.sheet button{width:100%;padding:13px 0;border-radius:18px;background:linear-gradient(#ff6797,#ef3677);box-shadow:0 4px 0 #bf2259;color:white;font-weight:800;font-size:18px;margin-top:11px}.sheet .minor{background:transparent;color:#785ba7;box-shadow:none;margin-bottom:-7px;font-size:16px}
+@media(max-height:650px){main{gap:8px;width:min(94vw,calc((100svh - 33px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .565))}}
+@media(orientation:landscape) and (max-height:570px){main{width:min(43vw,76svh);display:flex;flex-direction:column;margin-right:min(48vw,86svh);gap:5svh}.board{width:100%;position:absolute;left:110%;top:50%;transform:translateY(-50%)}}
+.surface{width:100%;height:100%;inset:0;position:fixed;display:grid;place-items:center;overflow:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.actions{display:flex;align-items:center;gap:6px}.sheet #share{color:#6131bb;background:#eee6ff}
+.sheet{max-height:96dvh;overflow:auto}.ctrl:focus-visible{outline:2px solid #fff}
+@media(max-height:410px){.sheet{padding:15px 22px}.sheet p{margin:5px auto}.sheet button{padding:10px 0}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<div class="surface"><main>
+<header>
+<a class="ctrl" href="../index.html" aria-label="返回游戏大厅"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10v10H15v-6H9v6H3Z"/></svg></a>
+<h1>果冻<span>爆爆</span><i class="spark"></i><i class="spark"></i></h1>
+<button id="sound" class="ctrl" aria-label="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="wave" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
+</header>
+<div class="panel">
+<div class="stats"><span>本局得分</span><strong id="score">0</strong></div>
+<div class="stats"><span><svg viewBox="0 0 20 20"><path fill="#f8a621" d="M4 2h12v2h4c0 6-2 7-6 8l-3 2v2h4v3H5v-3h4v-2l-3-2c-4-1-6-3-6-8h4zm0 4H2q0 3 3 4zm12 0-1 4q3-1 3-4z"/></svg>最高分</span><strong id="best">0</strong></div>
+<div class="stats"><span>剩余步数</span><strong id="moves">20</strong></div>
+</div>
+<div class="board"><canvas id="game" width="600" height="700" tabindex="0" aria-label="果冻棋盘。点击相邻同色果冻，或用方向键移动并按空格消除。"></canvas><canvas id="fx" width="748" height="864"></canvas></div>
+<footer><canvas id="star" width="160" height="160" aria-hidden="true"></canvas><div class="tips"><div>点相邻同色，<b>2 颗</b>就能爆！</div><div>一次消 5 颗得星星，点它引爆周围</div></div><button id="restart" class="ctrl" aria-label="重新开始"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button></footer>
+</main></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="title" hidden><div class="sheet"><h2 id="title"></h2><p id="result"></p><button id="again">再来一局</button><div class="actions"><button id="cancel" class="minor">继续玩</button><button id="share" class="minor" hidden>分享成绩</button></div></div></div>
+<script>
+function drawJelly(ctx, type, size) {
+ const c=ctx,t=type;
+ c.save();c.scale(size/100,size/100);
+ const oval=(x,y,rx,ry,col,a=0)=>{c.beginPath();c.ellipse(x,y,rx,ry,a,0,Math.PI*2);c.fillStyle=col;c.fill()};
+ const line=(col,w,...p)=>{c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=4)c.quadraticCurveTo(p[i],p[i+1],p[i+2],p[i+3]);c.lineWidth=w;c.strokeStyle=col;c.lineCap='round';c.stroke()};
+ const gradient=(x,y,X,Y,...colors)=>{const g=c.createLinearGradient(x,y,X,Y);colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g};
+ const [a,b,d,e]=[
+ ['#ffb1ce','#ff5a91','#f12778','#c10858'],
+ ['#bbfaff','#45d4ff','#049dfb','#095eca'],
+ ['#fff9a1','#ffda41','#ffad16','#e77208'],
+ ['#c3ffe3','#4eefa9','#10ca94','#008d84'],
+ ['#f1d0ff','#c189ff','#a058f7','#7534ca'],
+ ['#fffbe8','#fff5ea','#ffbce9','#9e4feb']
+ ][t];
+ function body(s,dy,col){c.save();c.translate(0,dy);c.scale(s,s);c.fillStyle=col;c.beginPath();c.moveTo(0,-49);c.bezierCurveTo(45,-49,49,-43,49,0);c.bezierCurveTo(49,42,44,47,0,47);c.bezierCurveTo(-44,47,-49,42,-49,0);c.bezierCurveTo(-49,-43,-45,-49,0,-49);c.fill();c.restore()}
+ body(1,3,e);body(.992,.5,gradient(0,-47,0,46,'#ffffff',a,b,a));
+ body(.955,0,gradient(0,-46,0,46,a,b,b,d));
+ body(.906,-3,gradient(0,-48,0,44,'#ffffff6b','#ffffff00',d,b));
+ oval(0,-28,37,15,gradient(0,-45,0,-14,'#ffffff66','#ffffff00'));
+ line('#ffffffda',6,-38,-17,-38,-34,-19,-36);
+ oval(-9,-37,4,3,'#ffffffcd');
+ line('#ffffff69',3.6,22,35,37,33,38,21);
+ oval(34,-27,3,4,'#ffffff69',-.6);
+ oval(28,-33,2,2,'#ffffff88');
+ if(t===5){
+  c.beginPath();for(let i=0;i<10;i++){let r=i%2?19:35,h=i*Math.PI/5-Math.PI/2;c.lineTo(Math.cos(h)*r,Math.sin(h)*r+2)}c.closePath();
+  c.lineJoin='round';c.lineWidth=10;c.strokeStyle='#ff8a22';c.stroke();c.lineWidth=6;c.strokeStyle='#fff475';c.stroke();c.fillStyle=gradient(0,-30,0,30,'#fff793','#ffbf12');c.fill();
+  c.scale(.76,.76)
+ }
+ let ink=t===2?'#76322d':'#351945';
+ for(const j of [-1,1]){
+  c.save();c.scale(j,1);
+  oval(25,12,9,5,t===0?'#ed246fb0':'#ff628eab');
+  if(t===2)line(ink,5,10,2,16,-10,23,1);
+  else if(t===4 || (t===3 && j===1)) line(ink,5,22,-5,17,-2,11,0,17,1,22,4);
+  else{oval(17,-1,5.25,7,ink);oval(16,-4,1.9,2,'white')}
+  c.restore()
+ }
+ if(t===0||t===2||t===5){
+  c.beginPath();c.moveTo(-9,7);c.quadraticCurveTo(0,10,9,7);c.bezierCurveTo(9,23,-9,23,-9,7);c.fillStyle=ink;c.fill();oval(0,15.4,4.7,2.5,'#ff809e')
+ }else if(t===1)oval(0,12,4.4,5.5,ink);
+ else line(ink,3.8,-9,9,-5,17,0,10,5,17,9,9);
+ c.restore()
+}
+
+const $=id=>document.getElementById(id), rand=n=>Math.floor(Math.random()*n), key='mai.jelly.1.';
+function read(k){try{return JSON.parse(localStorage.getItem(key+k))}catch{return null}}
+function save(k,v){try{localStorage.setItem(key+k,JSON.stringify(v))}catch{}}
+for(let i=0;i<64;i++){let el=document.createElement(i<23?'i':'em'),w=i<23?7+rand(9)**2:3+rand(13);el.style.cssText='left:'+rand(101)+'%;top:'+rand(101)+'%;width:'+w+'px;height:'+w+'px;opacity:'+(0.12+Math.random()*.6);$('sky').append(el)}
+let sprites=Array.from({length:6},(_,i)=>{let cv=document.createElement('canvas');cv.width=cv.height=160;let c=cv.getContext('2d');c.translate(80,80);drawJelly(c,i,154);return cv});
+$('star').getContext('2d').drawImage(sprites[5],0,0);
+const game=$('game'),ctx=game.getContext('2d'),fx=$('fx').getContext('2d'), modal=$('modal');
+let muted=read('mute')!==false,audio;
+function soundUI(){$('wave').setAttribute('d',muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8m3-11q6 7 0 14');$('sound').setAttribute('aria-label',muted?'打开音效':'关闭音效')}
+function chime(count=1,star=false){
+ if(muted)return;
+ try{
+ audio??=new(window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==='suspended')audio.resume();
+ let notes=star?[523,659,784,1047,1319,1568]:count===0?[220]:[392,523,659,784,1047].slice(0,Math.min(5,Math.ceil(count/2)));
+ notes.forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*(star?.055:.035);o.connect(g);g.connect(audio.destination);o.frequency.setValueAtTime(.68*f,t);o.frequency.exponentialRampToValueAtTime(f,t+.035);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.072,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.21);o.start(t);o.stop(t+.22)})
+ }catch{}
+}
+$('sound').onclick=()=>{muted=!muted;save('mute',muted);soundUI();chime(3)};soundUI();
+const x=i=>i%6,y=i=>Math.floor(i/6),cx=i=>x(i)*100+50,cy=i=>y(i)*100+50, ids=Array.from({length:42},(_,i)=>i);
+let state,best=+read('best')||0,locked=0,fall=[],particles=[],labels=[],rings=[],cursor=-1,wobble=-1,wobbleTime=0,frame,finished=0;
+function fresh(){let a=ids.map(()=>rand(5));let k=rand(5);[13,14,15,20,21].forEach(i=>a[i]=k);return {a,score:0,moves:20,stars:0,startBest:best}}
+const adjacent=i=>[i-6,i+6,x(i)>0?i-1:-1,x(i)<5?i+1:-1].filter(j=>j>=0&&j<42);
+function ensure(){
+ let a=state.a;
+ if(!ids.some(i=>a[i]===5||adjacent(i).some(j=>a[i]===a[j])))a[1]=a[0]
+}
+function sync(){
+ $('score').textContent=state.score;$('moves').textContent=state.moves;
+ best=Math.max(best,state.score);$('best').textContent=best;
+ save('best',best);save('round',state)
+}
+function begin(restored){
+ state=restored||fresh();ensure();sync();cursor=-1;fall=[];particles=[];labels=[];rings=[];locked=0;finished=0;modal.hidden=true;wobble=-1;
+ render();if(state.moves===0)show(true)
+}
+function show(over){
+ $('share').hidden=!over;$('share').textContent='分享成绩';
+ $('title').textContent=over?(state.score>state.startBest?'刷新纪录！':'果冻清场！'):'重新开始？';
+ $('result').innerHTML=over?'<b>'+state.score+' 分</b>引爆了 '+state.stars+' 颗星星 · 最高分 '+best:'本局还剩 '+state.moves+' 步，重开将放弃当前进度。';
+ $('again').textContent=over?'再来一局':'重新开始';$('cancel').textContent=over?'返回大厅':'继续玩';modal.hidden=false;$('again').focus({preventScroll:true})
+}
+$('share').onclick=async()=>{
+ const url='https://famousmai.github.io/game/jelly-pop/';
+ const text='我在《果冻爆爆》用 20 步拿了 '+state.score+' 分，你能超过我吗？';
+ if(navigator.share){
+ try{await navigator.share({title:'果冻爆爆',text,url});return}
+ catch(e){if(e.name==='AbortError')return}
+ }
+ const msg=text+' '+url;
+ try{await navigator.clipboard.writeText(msg);$('share').textContent='已复制成绩'}
+ catch{window.prompt('复制成绩和游戏链接',msg)}
+};
+$('restart').onclick=()=>show(!state.moves);
+$('cancel').onclick=()=>{if(!state.moves)location.href='../index.html';else modal.hidden=true};
+$('again').onclick=()=>{begin();chime(3)};
+const colors=['#ff70ac','#50eaff','#ffe353','#67ffb5','#d797ff','#fff377'];
+function pop(i,t,now){
+ for(let s=0;s<8;s++){
+ let r=2*Math.PI*Math.random(),v=40+Math.random()*98;
+ particles.push({x:cx(i),y:cy(i),dx:Math.cos(r)*v,dy:Math.sin(r)*v-49,r:6+rand(12),col:s%3===0?'white':colors[t],start:now,dur:325+rand(220),shard:s%2})
+ }
+ rings.push({i,start:now,star:t===5,col:colors[t]})
+}
+function play(i){
+ const now=performance.now();
+ if(!modal.hidden||now<locked||state.moves===0||i<0||i>=42)return;
+ const a=state.a, t=a[i], cluster=new Set([i]),stars=[];
+ if(t===5)stars.push(i);
+ else for(const p of cluster)for(const j of adjacent(p))if(a[j]===t)cluster.add(j);
+ if(cluster.size<2&&t!==5){
+ wobble=i;wobbleTime=now;
+ if(!labels.some(v=>v.miss))labels.push({text:'要有同色邻居哦',x:Math.max(119,Math.min(480,cx(i))),y:cy(i),start:now,miss:true});
+ chime(0);render();return
+ }
+ let count=cluster.size,bonus=count>=5, removed=new Set(cluster);
+ for(const p of cluster)for(const j of adjacent(p))if(a[j]===5&&!removed.has(j)){removed.add(j);stars.push(j)}
+ for(let k=0;k<stars.length;k++){
+ let p=stars[k];
+ for(const j of ids)if(Math.abs(x(j)-x(p))<=1&&Math.abs(y(j)-y(p))<=1&&!removed.has(j)){removed.add(j);if(a[j]===5)stars.push(j)}
+ }
+ let pts=removed.size*10+count*(count-1)*3+stars.length*55;
+ state.moves--;state.score+=pts;state.stars+=stars.length;
+ chime(removed.size,stars.length>0||bonus);
+ let msg=stars.length>1?stars.length+' 星连爆！':stars.length?'星爆！':bonus?'星星到手！':'';
+ labels.push({text:msg+'+'+pts,x:Math.max(123,Math.min(477,cx(i))),y:cy(i),start:now});
+ for(const j of removed){pop(j,a[j],now);a[j]=-1}
+ if(bonus)a[i]=5;
+ let longest=0;fall=[];
+ for(let k=0;k<6;k++){
+ let target=k+36;
+ for(let j=k+36;j>=0;j-=6){
+ if(a[j]<0)continue;
+ if(j!==target){a[target]=a[j];fall[target]=(target-j)/6}
+ target-=6
+ }
+ let gaps=y(target)+1;longest=Math.max(longest,gaps);
+ for(let j=target;j>=0;j-=6){a[j]=rand(5);fall[j]=gaps}
+ }
+ ensure();sync();
+ fall.start=now+68;fall.duration=125+longest*28;locked=fall.start+fall.duration;
+ if(!state.moves)finished=locked+475;
+ render()
+}
+function render(){cancelAnimationFrame(frame);frame=requestAnimationFrame(paint)}
+function paint(now){
+ const moving=now<locked,p=moving?Math.max(0,(now-fall.start)/fall.duration):1;
+ ctx.clearRect(0,0,600,700);
+ for(let i of ids){
+ let py=cy(i),px=cx(i),scale=97,h=scale;
+ if(moving&&fall[i]){
+ let r=Math.min(1,p/.8);
+ py-=fall[i]*100*(1-r*r);
+ if(p>.8){let b=Math.sin((p-.8)*Math.PI*5);scale+=4*b;h-=10*b;py+=5*b}
+ }
+ if(i===wobble&&now-wobbleTime<250)px+=Math.sin((now-wobbleTime)/15)*9;
+ if(state.a[i]===5&&moving){scale*=.94+.06*Math.cos(2*Math.PI*p);h=scale}
+ ctx.drawImage(sprites[state.a[i]],px-scale/2,py-h/2,scale,h)
+ }
+ if(cursor>=0){ctx.strokeStyle='white';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(x(cursor)*100+3,y(cursor)*100+3,94,94,21);ctx.stroke()}
+ fx.clearRect(0,0,748,864);fx.save();fx.translate(74,82);
+ rings=rings.filter(o=>{
+ let p=(now-o.start)/(o.star?430:230);if(p>=1)return false;
+ fx.globalAlpha=1-p;fx.strokeStyle=o.col;fx.lineWidth=10*(1-p);fx.beginPath();fx.arc(cx(o.i),cy(o.i),23+Math.max(0,p)*(o.star?174:48),0,Math.PI*2);fx.stroke();return true
+ });
+ particles=particles.filter(o=>{
+ let p=Math.max(0,(now-o.start)/o.dur);if(p>=1)return false;
+ let r=o.r*(1-p);
+ fx.globalAlpha=1-p*p;fx.fillStyle=o.col;fx.save();fx.translate(o.x+o.dx*p,o.y+o.dy*p+140*p*p);fx.rotate(p*7);fx.beginPath();
+ if(o.shard){fx.moveTo(0,-r*1.7);fx.lineTo(r*.5,0);fx.lineTo(0,r*1.7);fx.lineTo(-r*.5,0)}
+ else fx.arc(0,0,r,0,Math.PI*2);fx.fill();fx.restore();return true
+ });
+ labels=labels.filter(o=>{
+ let p=Math.max(0,(now-o.start)/750);if(p>=1)return false;
+ fx.save();fx.translate(o.x,o.y-16-64*p);fx.globalAlpha=Math.min(1,3*(1-p));fx.textAlign='center';fx.lineJoin='round';fx.font='900 '+(o.miss?28:o.text.length>6?36:49)+'px "PingFang SC", sans-serif';
+ fx.fillStyle=o.miss?'white':'#fff576';fx.strokeStyle='#59199f';fx.lineWidth=10;fx.strokeText(o.text,0,0,310);fx.fillText(o.text,0,0,310);fx.restore();return true
+ });
+ fx.restore();
+ if(finished&&now>=finished){finished=0;show(true);chime(8,true)}
+ if(labels.length||particles.length||moving||finished||now-wobbleTime<250)render()
+}
+game.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ e.preventDefault();cursor=-1;
+ let box=game.getBoundingClientRect();play(Math.floor((e.clientX-box.left)/box.width*6)+6*Math.floor((e.clientY-box.top)/box.height*7))
+});
+window.addEventListener('keydown',e=>{
+ if(!modal.hidden){if(e.key==='Tab'){let buttons=Array.from(modal.querySelectorAll('button:not([hidden])')),i=buttons.indexOf(document.activeElement);buttons[(i+buttons.length+(e.shiftKey?-1:1))%buttons.length].focus();e.preventDefault()}if(e.key==='Escape'&&state.moves)modal.hidden=true;return}
+ if(e.target.closest('button,a')&&(e.key==='Enter'||e.key===' '))return;
+ let d={ArrowDown:6,ArrowUp:-6,ArrowRight:1,ArrowLeft:-1}[e.key];
+ if(d||e.key===' '||e.key==='Enter'){
+ e.preventDefault();
+ game.focus({preventScroll:true});if(cursor<0)cursor=14;
+ else if(d&&adjacent(cursor).includes(cursor+d))cursor+=d;
+ else if(!d&&!e.repeat)play(cursor);
+ render()
+ }
+});
+const prev=read('round');begin(prev&&Array.isArray(prev.a)&&prev.a.length===42?prev:null);
+</script>
+</body>
+</html>
