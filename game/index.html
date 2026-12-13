@@ -50,7 +50,7 @@ nav button[aria-pressed=false] svg{color:#868cad}
 #full svg{color:#edf2ff}
 #mobilePause,#pad{display:none}
 main{display:flex;align-items:center;justify-content:center;min-height:calc(100svh - var(--header));padding:1.5svh 0 2.6svh}
-#stage{position:relative;font-size:var(--unit);display:grid;grid-template-columns:var(--side) 12.62em var(--side);grid-template-rows:auto var(--gap) auto var(--gap) auto 1fr;column-gap:var(--gap);align-items:start;height:21.62em}
+#stage{position:relative;font-size:var(--unit);display:grid;grid-template-columns:var(--side) 11.12em var(--side);grid-template-rows:auto var(--gap) auto var(--gap) auto 1fr;column-gap:var(--gap);align-items:start;height:21.62em}
 #board{
   width:100%;height:100%;grid-area:1/2/7/3;position:relative;align-self:stretch;
   padding:.31em;border-radius:.28em;
@@ -165,7 +165,7 @@ body[data-mode=over] #summary{display:block;color:var(--cyan);font:bold .57em mo
   :root{
     --header:calc(clamp(49px,7.6svh,78px) + env(safe-area-inset-top));
     --pad:clamp(51px,8svh,90px);
-    --unit:min(calc((100svh - var(--header) - var(--pad) - env(safe-area-inset-bottom) - 52px)/24.1),5.34vw,36px);
+    --unit:min(calc((100svh - var(--header) - var(--pad) - env(safe-area-inset-bottom) - 52px)/24.59),5.83vw,36px);
     --space:.51em;--gap:.45em;--type:clamp(12px,.55em,16px);
   }
   header{padding-inline:4vw}#brand{width:clamp(120px,40vw,235px)}
@@ -174,7 +174,7 @@ body[data-mode=over] #summary{display:block;color:var(--cyan);font:bold .57em mo
   #mobilePause{display:flex}
   #mobilePause:disabled{opacity:.45}
   main{flex-direction:column;gap:clamp(10px,1.86svh,19px);padding:8px 0 calc(10px + env(safe-area-inset-bottom))}
-  #stage{grid-template-columns:12.62em 4.53em;grid-template-rows:2.48em .49em 11.15em .54em 5.55em 1fr;height:24.59em}
+  #stage{grid-template-columns:11.12em 4.53em;grid-template-rows:2.48em .49em 11.15em .54em 5.55em 1fr;height:24.59em}
   #board{grid-area:3/1/7/2;height:21.62em}
   .stats{display:flex;grid-area:1/1/2/3;align-items:center;justify-content:space-between;background:none;border:none;box-shadow:none;border-radius:0;padding:0 .09em;height:100%;overflow:visible}
   .stats>div{margin:0;display:block;padding:0;border:0;font-size:clamp(10px,.51em,15px);font-weight:500;color:#c3c9ec}
@@ -189,24 +189,24 @@ body[data-mode=over] #summary{display:block;color:var(--cyan);font:bold .57em mo
   .slot{height:2.6em}
   .slot:before{inset:0}
   .upcoming{margin:0;flex:1;justify-content:space-evenly}.upcoming canvas{margin:0;padding:.41em 0}
-  #pad{display:grid;grid-template-columns:repeat(5,1fr);gap:.37em;font-size:var(--unit);width:17.6em}
+  #pad{display:grid;grid-template-columns:repeat(5,1fr);gap:.37em;font-size:var(--unit);width:16.1em}
   #pad button{padding:0;width:100%;height:var(--pad);border-color:#66689c;background:linear-gradient(#22264a,#10122d);box-shadow:0 3px #050821,inset 0 0 0 1px #ffffff0d}
   #pad button:nth-last-child(2){color:var(--cyan);border-color:#27c7e4;background:linear-gradient(#153a51,#0b1e37)}
   #pad button:last-child{color:#ff76bd;border-color:#ff50a4;background:linear-gradient(#431a45,#270e34)}
   #pad svg{width:1.24em;height:1.24em}
-  #start{font-size:.715em;height:3.1em} #card{top:45%}
+  #start{font-size:.68em;height:3.1em} #card{top:45%}
   body[data-mode=paused] #retry{font-size:.62em}
 }
 @media(max-height:570px) and (orientation:landscape) {
   :root{--header:0px;--unit:min(4.27svh,3.3vw);--gap:.55em;--space:.53em;--side:7.2em;--type:.66em}
   body{min-width:unset}
-  header{position:absolute;left:calc(50% - 14.06 * var(--unit));top:5svh;display:block;width:calc(var(--side) * 1);padding:0;height:auto;background:none;border:none;z-index:1}
+  header{position:absolute;left:calc(50% - 13.31 * var(--unit));top:5svh;display:block;width:calc(var(--side) * 1);padding:0;height:auto;background:none;border:none;z-index:1}
   #brand{width:calc(7 * var(--unit))}
   nav{margin-top:.35em;gap:calc(.35 * var(--unit))}
   nav button,#mobilePause{display:flex;padding:0;font-size:calc(.71 * var(--unit));width:2.7em;height:2.5em}
   nav span,#full,#pauseButton,.guide,#reserve kbd,#progress,#keyHint,h2 i{display:none}
   main{padding:0;gap:0;flex-direction:column}
-  #stage{grid-template-columns:var(--side) 12.62em var(--side);grid-template-rows:4.1em auto var(--gap) auto 1fr;column-gap:var(--gap);height:21.62em}
+  #stage{grid-template-columns:var(--side) 11.12em var(--side);grid-template-rows:4.1em auto var(--gap) auto 1fr;column-gap:var(--gap);height:21.62em}
   #board{grid-area:1/2/6/3}
   .stats{grid-area:2/1;display:grid;align-self:start;grid-template-columns:1fr 1fr;height:auto;border-radius:.35em;background:#10132df5;padding:.56em}
   .stats>div{font-size:.66em;padding:0}
@@ -216,7 +216,7 @@ body[data-mode=over] #summary{display:block;color:var(--cyan);font:bold .57em mo
   .preview{grid-area:1/3;align-self:start}.upcoming canvas{padding:0}
   #reserve{grid-area:4/1;align-self:start}
   .label,.preview h2{font-size:.66em}
-  #pad{font-size:var(--unit);display:grid;grid-template-columns:repeat(2,1fr);gap:.4em;position:absolute;top:53svh;left:calc(50% + 6.86em);width:7.2em}
+  #pad{font-size:var(--unit);display:grid;grid-template-columns:repeat(2,1fr);gap:.4em;position:absolute;top:53svh;left:calc(50% + 6.11em);width:7.2em}
   #pad button{padding:0;height:3em}
   #pad button:last-child{grid-column:1/3}
 }
@@ -294,7 +294,7 @@ body[data-mode=over] #summary{display:block;color:var(--cyan);font:bold .57em mo
   <section id="board" aria-label="游戏区">
     <div class="rim"></div>
     <div class="well">
-      <canvas id="field" width="864" height="1512" role="img" aria-label="12 列 21 行的方块游戏区"></canvas>
+      <canvas id="field" width="720" height="1440" role="img" aria-label="10 列 20 行的方块游戏区"></canvas>
       <div id="splash">
         <div id="card">
           <div id="headline"></div>
@@ -338,10 +338,11 @@ body[data-mode=over] #summary{display:block;color:var(--cyan);font:bold .57em mo
 </main>
 <script>
 'use strict';
+const COLS = 10, ROWS = 20;
 const SHAPES = {
   I: [[1,1,1,1]], T: [[0,1,0],[1,1,1]], L: [[0,0,1],[1,1,1]],
   J: [[1,0,0],[1,1,1]], Z: [[1,1,0],[0,1,1]], S: [[0,1,1],[1,1,0]],
-  O: [[1,1],[1,1]], A: [[1,1,1]], V: [[1,0],[1,1]], U: [[1,0,1],[1,1,1]]
+  O: [[1,1],[1,1]]
 };
 
 class FluxGame {
@@ -349,9 +350,9 @@ class FluxGame {
     this.emit = callback;
     this.reset();
   }
-  _row() { return Array(12).fill(null); }
+  _row() { return Array(COLS).fill(null); }
   reset() {
-    this.board = Array.from({length:21}, this._row);
+    this.board = Array.from({length:ROWS}, this._row);
     this.queue = [];
     this.clearing = [];
     this.held = null;
@@ -372,7 +373,7 @@ class FluxGame {
       }
       id = this.queue.shift();
     }
-    const matrix = SHAPES[id], x = Math.floor((12 - matrix[0].length) / 2);
+    const matrix = SHAPES[id], x = Math.floor((COLS - matrix[0].length) / 2);
     this.fallTime = this.lockTime = this.resets = 0;
     if (this._fits(matrix, x, 0)) {
       this.active = {id, matrix, x, y:0};
@@ -383,7 +384,7 @@ class FluxGame {
     }
   }
   _fits(matrix, x, y) {
-    return x >= 0 && y >= 0 && x + matrix[0].length <= 12 && y + matrix.length <= 21 &&
+    return x >= 0 && y >= 0 && x + matrix[0].length <= COLS && y + matrix.length <= ROWS &&
       matrix.every((row, r) => row.every((cell, c) => !cell || !this.board[y+r][x+c]));
   }
   _adjust(matrix, x, y) {
@@ -480,7 +481,7 @@ class FluxGame {
   }
   _collapse() {
     this.board = this.board.filter((_, i) => !this.clearing.includes(i));
-    while (this.board.length < 21) this.board.unshift(this._row());
+    while (this.board.length < ROWS) this.board.unshift(this._row());
     this.clearing = [];
     const level = 1 + Math.floor(this.lines / 8);
     if (level !== this.level) {
@@ -854,12 +855,12 @@ function drawCity(canvas) {
 const $ = id => document.getElementById(id);
 const field = $('field'), ctx = field.getContext('2d');
 const TILE = 72;
+field.width=COLS*TILE;field.height=ROWS*TILE;
 const colors={
   I:['#67ffff','#10e3fa','#0074be'], T:['#e898ff','#b059ff','#6520d0'],
   L:['#ffc56c','#ff8a21','#e2410b'], J:['#7dbdff','#3982ff','#2041d7'],
   Z:['#ff8dba','#ff387f','#bd1264'], S:['#90ffba','#22ed96','#029e78'],
-  O:['#ffed7a','#ffcf2d','#ed820a'], A:['#80e9ff','#56b8ff','#4056e6'],
-  V:['#ffaae6','#fe55db','#a72bb5'], U:['#abff97','#68ee69','#19b581']
+  O:['#ffed7a','#ffcf2d','#ed820a']
 };
 const pieces = {};
 // Bevels keep adjacent blocks distinct on both high- and low-density screens.
@@ -903,21 +904,19 @@ grid.width=field.width;grid.height=field.height;
   shade.addColorStop(0,'#0b1028');shade.addColorStop(.56,'#070b20');shade.addColorStop(1,'#100e2a');
   g.fillStyle=shade; g.fillRect(0,0,grid.width,grid.height);
   g.fillStyle='#6673bc35';
-  for(let i=1;i<21;i++)g.fillRect(0,i*TILE-1.5,grid.width,3);
-  for(let i=1;i<12;i++)g.fillRect(i*TILE-1.5,0,3,grid.height);
+  for(let i=1;i<ROWS;i++)g.fillRect(0,i*TILE-1.5,grid.width,3);
+  for(let i=1;i<COLS;i++)g.fillRect(i*TILE-1.5,0,3,grid.height);
   g.fillStyle='#98b1f135';
-  for(let x=1;x<12;x++)for(let y=1;y<21;y++)g.fillRect(x*TILE-2,y*TILE-2,4,4);
+  for(let x=1;x<COLS;x++)for(let y=1;y<ROWS;y++)g.fillRect(x*TILE-2,y*TILE-2,4,4);
 }
 const previewBoard = [
-  '............',
-  '..........OO',
-  'J.........OO',
-  'JJJ.....SSLL',
-  'OO.SS..SS..L',
-  'OOSS..TTTZZL',
-  'IIII.JJT..ZZ'
+  'J.......OO',
+  'JJJ..ZZ.OO',
+  'OO.SS.ZZLL',
+  'OOSS..TTTL',
+  'IIII...T.L'
 ].map(row=>[...row].map(c=>c==='.'?null:c));
-const demoPiece={id:'T',matrix:SHAPES.T,x:4,y:3};
+const demoPiece={id:'T',matrix:SHAPES.T,x:Math.floor((COLS-SHAPES.T[0].length)/2),y:3};
 const trails=[],sparks=[];
 let flashTime=-1,kickTime=-1,beatSize=0;
 function clearVFX(){
@@ -954,7 +953,7 @@ function draw(dt){
   if(flashTime>85*(beatSize-1)+240)flashTime=-1;
   if(kickTime>115)kickTime=-1;
   const drawBlock=(id,x,y)=>ctx.drawImage(pieces[id],x*TILE,y*TILE);
-  const board=ready?previewBoard:game.board,offset=21-board.length;
+  const board=ready?previewBoard:game.board,offset=ROWS-board.length;
   ctx.save();
   ctx.shadowBlur=13;ctx.shadowColor='#8349ff44';
   board.forEach((row,b)=>{
@@ -965,7 +964,7 @@ function draw(dt){
   ctx.restore();
   const a=ready?demoPiece:game.active;
   if(a){
-    const y=ready?16:game.ghostY();
+    const y=ready ? offset-1 : game.ghostY();
     const col=colors[a.id];
     if(y>a.y){
       ctx.strokeStyle=col[0]+'b0';ctx.fillStyle=col[1]+'28';ctx.lineWidth=3;
@@ -1182,7 +1181,7 @@ $('board').oncontextmenu=e=>e.preventDefault();
 field.onpointerdown=e=>{
   if(mode!=='playing'||swipe||!game.active||e.button!==0)return;
   field.setPointerCapture(e.pointerId);
-  swipe={id:e.pointerId,x:e.clientX,y:e.clientY,origin:e.clientY,t:performance.now(),size:field.getBoundingClientRect().width/12,moved:false,active:game.active};
+  swipe={id:e.pointerId,x:e.clientX,y:e.clientY,origin:e.clientY,t:performance.now(),size:field.getBoundingClientRect().width/COLS,moved:false,active:game.active};
 };
 field.onpointermove=e=>{
   const s=swipe;
