@@ -118,6 +118,16 @@ a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
 .night .play{font-size:0;border-radius:50%;width:31px;height:31px}
 .night .play:before{font-size:12px}
 }
+.night.fight100{order:-2;--accent:#ff885c;--dark:#231128;background:linear-gradient(104deg,#422840,#191a31 32%)}
+.fight100 .pic svg{display:block;width:100%;height:100%;transition:transform .48s}
+.fight100 .pic:after{background:linear-gradient(95deg,#191a31 2%,#191a31c9 9%,transparent 29%)}
+.fight100 p{color:#fbe6e2}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.fight100:hover svg{transform:scale(1.044)}}
+@media(max-width:780px){
+.fight100 h2{font-size:clamp(17px,5vw,36px)}
+.fight100 .pic{left:35%}
+.fight100 .pic:after{background:linear-gradient(98deg,#191a31 5%,#191a31da 15%,transparent 36%)}
+}
 </style>
 </head>
 <body>
@@ -142,6 +152,46 @@ a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
 <div class="entry"><div><b>JELLY POP</b><h2>果冻爆爆</h2><p>轻点同色，引爆连锁星星</p></div><span class="play">开始游戏</span></div></a>
 <a href="./cat-stack/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas><span class="num">04</span></div>
 <div class="entry"><div><b>CAT STACK</b><h2>猫猫叠高高</h2><p>对准落下，叠起猫猫塔</p></div><span class="play">开始游戏</span></div></a>
+<a class="night fight100" href="./fight-100/" aria-label="我要打一百个，火柴人百人闯关与无限连战。翻桌飞踢、转身反击、过肩摔。支持键盘和触屏。开始游戏">
+<div class="pic">
+<svg aria-hidden="true" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="b100-sky" x2="0" y2="1"><stop stop-color="#b6d4de"/><stop offset=".61" stop-color="#fbfbf6"/><stop offset="1" stop-color="#f7dbb8"/></linearGradient>
+ <linearGradient id="b100-sun" x2="0" y2="1"><stop stop-color="#ff4326"/><stop offset="1" stop-color="#ffd279"/></linearGradient>
+ <g id="b100-run" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <circle cx="19" cy="-73" r="12" fill="currentColor" stroke="none"/>
+  <path d="M15-63 0-34-17-9-43-17M0-34 25-28 12-2M12-56-7-57-24-42M12-56 29-43 46-55"/>
+ </g>
+ <g id="b100-fly" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <circle fill="currentColor" stroke="none" cx="336" cy="109" r="18"/>
+  <path d="M347 125 401 164 438 145 489 121M401 164 365 194 320 177M355 130 322 130 287 152M355 130 388 127 403 98"/>
+ </g>
+</defs>
+<path fill="url(#b100-sky)" d="M0 0h800v300H0z"/>
+<circle cx="395" cy="150" r="104" fill="url(#b100-sun)"/>
+<path fill="#fff" opacity=".83" d="m48 86 286-6 44 2-50 3zm43 26 247-2-103 6zm427-34 206-9-5 5zm12 43 270-17v8zM205 143l198-6-34 4zm280 52 319-19v7z"/>
+<path fill="#a1bccc" opacity=".38" d="M0 117h142v19h23v-34h22v-6h6v6h22v67h28v-21h24v-17h18v58h34v-17h31v38h74v-17h32v-41h45v18h41v-56h17v-8h16v8h19v48h28v-27h34V92h66v39h24v20h38v-45h75v138H0z"/>
+<path stroke="#7393a8" fill="none" opacity=".53" stroke-width="3" d="M0 217h800M0 189h800M0 194h800M161 189v33m115-33v33m115-33v33m115-33v33m115-33v33m115-33v33M692 220V38h9v182M700 52l100 53m-106-53-126 64"/>
+<path fill="#486178" d="M0 222h800v4H0zM0 234h800v2H0z"/>
+<path fill="#232f45" d="M196 174h86v5h-86zm7 4h5v44h-5zm65 0h5v44h-5z"/>
+<use href="#b100-run" color="#47397f" transform="translate(174 177) scale(.8)"/>
+<use href="#b100-run" color="#106963" transform="translate(731 222) scale(-1.08 1.08)"/>
+<use href="#b100-run" color="#314991" transform="translate(640 222) scale(-.87 .87)"/>
+<path fill="#152031" opacity=".69" d="m86 155 210-12-31 6zm66 46 184-18-9 6zm68-81 103 5-51 2zm-25 20 113-10-19 6z"/>
+<use href="#b100-fly" color="#152031" opacity=".12" transform="translate(-45 4)"/>
+<use href="#b100-fly" color="#152031" opacity=".22" transform="translate(-22 2)"/>
+<path fill="#fd3118" d="M343 106q-25 3-61-7l-58 3 50-10z"/>
+<use href="#b100-fly" color="#101320"/>
+<g fill="none" stroke="#a62c32" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+ <circle fill="#a62c32" stroke="none" cx="536" cy="92" r="15"/>
+ <path d="M525 104 494 124 481 157 453 169 431 205M481 157 505 194 485 212M504 117 538 130 572 122M504 117 480 94 475 71"/>
+</g>
+<path fill="#ff642b" d="m491 123-68-20 58 9-25-35 36 31 4-63 6 62 37-31-28 35 66-9-66 23 48 26-51-17 8 50-21-46-43 61 28-66-82 21z"/>
+<path fill="#fffde1" d="m492 121-36-12 32 4-12-18 18 14 3-39 4 42 20-16-13 21 39-7-40 14 25 14-29-8 5 28-12-26-19 28 11-33-47 17z"/>
+<path stroke="#b23e21" stroke-width="3" d="m475 92-17-21m64 65 34 23m-8-65 23-13m-89 63-15 36m-6-70-27-10m96 16 46-11"/>
+</svg>
+</div>
+<div class="entry"><div><b>FIGHT 100</b><h2>我要打一百个</h2><p>火柴人闯关 · 无限连战</p></div><span class="play">开始游戏</span></div></a>
 <a class="night" href="./night-clash/index.html?v=4">
 <div class="pic"><canvas id="night-cover" width="1440" height="810" aria-hidden="true"></canvas></div>
 <div class="entry"><div><b>NIGHT CLASH</b><h2>霓街乱斗</h2><p>浮空连招，好友对战</p></div><span class="play">开始游戏</span></div></a>
