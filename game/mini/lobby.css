@@ -1,0 +1,72 @@
+section > a[hidden] {display:none!important}
+header {margin-bottom:clamp(12px,2vh,22px)}
+.categories {
+  position:sticky; top:0; z-index:3; display:flex; gap:8px; align-items:center;
+  margin-bottom:clamp(12px,2.3svh,25px); padding:6px; border-radius:17px;
+  background:#18182df7; box-shadow:0 0 0 1px #c4c0ff2b,0 7px 25px #0002;
+}
+.categories button {
+  color:#ccd0e7; font:inherit; font-size:clamp(14px,1.22vw,17px); font-weight:750;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  min-height:43px; background:transparent; border:0; border-radius:12px; padding:0 20px;
+  cursor:pointer; white-space:nowrap; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.categories button:focus-visible {outline:3px solid #fff; outline-offset:2px}
+.categories svg {width:20px; height:20px; flex:none; fill:currentColor}
+.categories button[data-view] span {color:#a7add4; font-size:.83em; font-weight:650; font-variant-numeric:tabular-nums}
+.categories button[data-view=mini] {color:#9af9e8}
+.categories button[data-view=mini] span {color:#9af9e8}
+.categories button[aria-pressed=true] {color:#160e34; background:#c0b3ff; box-shadow:inset 0 1px #fff8}
+.categories button[data-view=mini][aria-pressed=true] {background:#91f6df}
+.categories button[data-view][aria-pressed=true] span {color:inherit; opacity:.78}
+.categories .shuffle {margin-left:auto; font-size:14px; color:#dedfff; font-weight:650; padding-inline:16px}
+.journey {margin-left:auto; font-size:14px; color:#9af9e8; font-variant-numeric:tabular-nums}
+.categories:has([data-view=arcade][aria-pressed=true]) .journey {display:none}
+@media(min-width:900px) {
+  .categories:not(:has([data-view=arcade][aria-pressed=true])) .journey:not([hidden]) + .shuffle {margin-left:8px}
+}
+@media(max-width:899px) { .journey {display:none} }
+.shuffle svg {transform:rotate(-14deg); color:#b6b4ff}
+@media(hover:hover) {
+  .categories button:not([aria-pressed=true]):hover {background:#f5f4ff13; color:white}
+  .mini:hover img {transform:scale(1.045)}
+}
+.mini {--dark:#10162c; scroll-margin-top:85px}
+.mini img {width:100%; height:100%; object-fit:cover; display:block; transition:transform .48s}
+.mini .genre,.mini .cleared {
+  position:absolute; top:8%; padding:.34em .66em; left:5%; border-radius:7px;
+  border:1px solid #ffffff45; color:#fff; background:#10132ccc; font-size:12px; line-height:1.2; font-weight:700;
+}
+.mini .cleared {left:auto; right:5%; background:var(--accent); color:var(--dark); border-color:transparent}
+.mini .play {flex:none}
+@media(min-width:781px) and (max-width:1000px) {
+  .mini .entry {gap:2px}
+  .mini p {font-size:12px}
+}
+@media(max-width:780px), (orientation:portrait) and (min-width:781px) {
+  .categories {gap:3px; padding:4px; border-radius:14px}
+  .categories button {font-size:clamp(12px,3.45vw,16px); min-height:39px; padding:0 2.55vw; gap:5px; border-radius:10px}
+  .categories svg {width:16px; height:16px}
+  .categories .shuffle {padding:0 8px; font-size:13px; min-width:36px}
+  .shuffle svg {width:20px; height:20px}
+  .mini .genre,.mini .cleared {font-size:clamp(10px,2.4vw,13px); border-radius:5px; padding:.3em .55em}
+  .mini h2 {font-size:clamp(16px,4.55vw,24px)}
+  .mini b {letter-spacing:.07em}
+}
+@media(max-width:550px) {
+  .shuffle span {display:none}
+  .categories button[data-view] {flex:auto; padding:0 3px}
+}
+@media(max-width:370px) {
+  .categories button {gap:3px}
+  .categories button[data-view=mini] svg {display:none}
+  .mini b {font-size:8.6px; letter-spacing:.03em}
+  .mini p {font-size:clamp(9px,2.91vw,10.5px)}
+}
+@media(orientation:landscape) and (max-height:530px) {
+  .categories {position:relative; padding:4px; margin-bottom:11px}
+  .categories button {min-height:33px; font-size:13px; padding:0 12px}
+  .mini .genre,.mini .cleared {font-size:10px}
+  .mini b {font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.mini img{transition:none}}

@@ -1,0 +1,174 @@
+* {box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+:root {color-scheme:dark; --a:#c9b8ff; --t:#312451; --soft:#b8c2db; --line:#f4f6ff26}
+body {
+  margin:0; color:#f9faff; background-color:#090b18;
+  background-image:radial-gradient(ellipse at 35% 20%,var(--t),transparent 67%),
+    radial-gradient(circle,#bbc8ff12 1px,transparent 1px);
+  background-size:auto,20px 20px; background-attachment:fixed;
+  font-family:'Avenir Next','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; overscroll-behavior:none;
+}
+[hidden] {display:none!important}
+button, a, canvas {touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+button, a {
+  appearance:none; text-decoration:none; cursor:pointer; padding:0; color:inherit; font:inherit;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  border-radius:13px; background:#eef3ff0a; border:1px solid var(--line); font-weight:700;
+  transition:background .15s,transform .15s;
+}
+a:focus-visible, button:focus-visible, canvas:focus-visible {outline:3px solid var(--a); outline-offset:3px}
+button:disabled {cursor:default; color:#8c98b3; background:transparent}
+@media(hover:hover){button:enabled:hover,a:hover{background:#ffffff19} .primary:hover{filter:brightness(1.12)}}
+button:enabled:active,a:active,.held {transform:translateY(2px); background:#ffffff30}
+svg {width:21px; height:21px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.1; flex:none}
+main {
+  --board:min(60vw,calc(100svh - 202px),650px);
+  display:grid; width:min(94vw,calc(var(--board) + 354px)); margin:auto; min-height:100svh;
+  grid-template-columns:var(--board) minmax(0,1fr);
+  grid-template-areas:"head head" "stats levels" "play info" "play note" "play gap" "play inputs";
+  align-content:center; grid-template-rows:auto auto max-content max-content minmax(0,auto) max-content;
+  column-gap:clamp(24px,3.4vw,48px); padding:max(18px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));
+  user-select:none; -webkit-user-select:none;
+}
+header {grid-area:head; display:flex; align-items:center; margin-bottom:clamp(12px,3vh,30px); gap:14px}
+header button, header a {height:44px; min-width:44px}
+header a {padding:0 14px 0 10px; font-size:14px}
+header a svg {color:var(--a)}
+h1,p,h2 {margin:0}
+h1 {font-size:clamp(23px,2.6vw,31px); font-weight:900; letter-spacing:.035em}
+header span {font:italic 900 12px Arial,sans-serif; color:var(--a); letter-spacing:.15em}
+.tools {display:flex; gap:8px; margin-left:auto}
+.levels {grid-area:levels; align-self:start; margin-top:5px}
+.progress,.stats {display:flex; align-items:center; justify-content:space-between; font-variant-numeric:tabular-nums}
+.progress {color:var(--soft); font-size:14px; margin-bottom:10px}
+.progress b {color:var(--a); font-size:16px}
+nav {display:grid; grid-template-columns:repeat(6,1fr); gap:6px}
+nav button {height:44px; border-radius:10px; position:relative; font-size:16px}
+nav svg {width:14px; height:14px}
+nav button[aria-current] {color:#0f1627; background:var(--a); border-color:transparent}
+nav button.done:not([aria-current]) {color:var(--a); border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+nav button.done:after {content:''; width:4px; height:4px; border-radius:50%; background:currentColor; position:absolute; bottom:4px}
+.stats {grid-area:stats; height:44px; align-self:end; padding:0 6px; font-size:clamp(14px,1.6vw,18px); gap:5px}
+.stats strong {color:var(--a)}
+.board {grid-area:play; align-self:end; position:relative; border-radius:22px; overflow:hidden;
+  box-shadow:0 0 0 1px #e5efff36,0 24px 70px #01040c73; width:var(--board); height:var(--board)}
+canvas {display:block; width:100%; height:100%; touch-action:none; cursor:pointer; outline-offset:-6px!important}
+.toast {position:absolute; bottom:6%; left:50%; transform:translateX(-50%); width:max-content; max-width:96%;
+  pointer-events:none; background:#0d1229ec; border:1px solid #ffffff36; color:white; font-weight:750; text-align:center;
+  padding:9px 15px; font-size:clamp(12px,2.9vw,16px); border-radius:20px; box-shadow:0 5px 16px #0002}
+.info {grid-area:info; align-self:start; margin-top:clamp(15px,4vh,48px)}
+h2 {font-size:clamp(20px,2.05vw,26px); line-height:1.4}
+#tip {font-size:16px; line-height:1.72; margin-top:12px; color:#d0d6ea}
+.note {grid-area:note; align-self:start; font-size:14px; line-height:1.6; color:var(--soft); margin:18px 0}
+.note p {display:flex; gap:8px; align-items:center; margin-top:8px}
+.note svg {color:var(--a); width:18px; height:18px}
+.inputs {grid-area:inputs; align-self:end; width:100%}
+.primary {background:var(--a)!important; color:#101529; border:0; min-height:54px; font-size:18px; font-weight:900;
+  width:100%; box-shadow:inset 0 -4px #09142c25, inset 0 2px #ffffff66}
+.buttons {display:flex; align-items:stretch; gap:7px; flex-wrap:wrap; touch-action:none}
+.buttons button {min-height:54px; flex:1 1 0; font-size:17px; white-space:nowrap; padding:0 6px; touch-action:none; color:var(--a)}
+.buttons button.dir {font:700 25px Arial,sans-serif}
+.buttons button.held {background:var(--a); color:#0a0e1a}
+#prompt {color:var(--a); display:flex; justify-content:center; align-items:center; text-align:center;
+  gap:10px; min-height:54px; font-weight:700; border-block:1px solid var(--line)}
+dialog {text-align:center; background:linear-gradient(156deg,var(--t),#111527 80%); color:inherit;
+  width:min(90vw,370px); border-radius:24px; padding:28px; border:1px solid #ffffff38; box-shadow:0 20px 80px #02031099;
+  max-height:95svh; overflow:auto}
+dialog::backdrop {background:#060616ad; backdrop-filter:blur(4px)}
+dialog b {font-size:14px; color:var(--a)}
+dialog h2 {font-size:28px; margin:8px 0}
+dialog p {white-space:pre-line; color:#e8edff; line-height:1.75; font-size:16px; margin:8px 0 20px}
+#nextTip {color:var(--a); font-size:14px; margin-top:-6px; line-height:1.55}
+.extra {margin-top:12px; display:flex; gap:8px}
+.extra>* {flex:1; min-height:44px; font-size:15px}
+@media(max-width:900px) and (orientation:portrait), (max-width:459px) {
+  main {
+    --board:min(94vw,max(262px,calc(100svh - 320px)),560px);
+    grid-template-columns:1fr; grid-template-rows:repeat(7,auto); gap:0;
+    grid-template-areas:"head" "levels" "stats" "play" "info" "inputs" "note";
+    width:min(94vw,560px); padding:max(10px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));
+  }
+  header {gap:9px; margin-bottom:8px}
+  header button, header a {min-width:40px; height:40px; border-radius:12px; padding:0}
+  header a span, header>span {display:none}
+  .tools {gap:6px}
+  h1 {font-size:clamp(19px,5vw,26px)}
+  .levels {margin:0; display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .progress {margin:0; white-space:nowrap}
+  .progress b {font-size:14px}
+  #record {display:none}
+  nav {flex:1; gap:5px; max-width:77%}
+  nav button {height:36px; font-size:14px}
+  nav button.done:after {bottom:2px}
+  .stats {font-size:clamp(13px,3.6vw,17px); padding:0 3px; height:38px}
+  .board {justify-self:center; border-radius:17px}
+  .info {margin:12px 3px 10px; text-align:center}
+  h2 {font-size:clamp(16px,4.35vw,22px)}
+  #tip {font-size:clamp(13px,3.6vw,16px); line-height:1.5; margin-top:4px}
+  .note {display:none}
+  .inputs {width:100%; justify-self:center}
+  .primary,.buttons button,#prompt {min-height:50px}
+  .buttons button {font-size:15px}
+}
+@media(max-height:720px) and (orientation:portrait) {
+  main {--board:min(94vw,max(248px,calc(100svh - 274px))); padding-block:6px}
+  header {margin-bottom:5px}
+  .info {margin-block:8px}
+  .stats {height:31px}
+  #tip {font-size:13px}
+  .buttons button,.primary,#prompt {min-height:45px}
+}
+@media(orientation:landscape) and (max-height:620px) and (min-width:460px), (min-width:460px) and (max-width:800px) and (orientation:landscape) {
+  main {--board:min(54vw,calc(100svh - 54px)); width:min(94vw,calc(var(--board) + 370px),calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 10px)); column-gap:20px;
+    padding-block:6px; grid-template-areas:"stats head" "play levels" "play info" "play note" "play gap" "play inputs"}
+  header {gap:8px; margin:0}
+  header button, header a {min-width:37px; height:37px; padding:0}
+  header a span,header>span {display:none}
+  h1 {font-size:18px}
+  .tools {gap:4px}
+  .stats {height:39px; font-size:13px}
+  .levels {margin-top:10px}
+  .progress {margin-bottom:5px}
+  .progress b,.progress,nav button {font-size:13px}
+  nav button {height:33px}
+  .info {margin-top:12px}
+  h2 {font-size:17px}
+  #tip {margin-top:6px; font-size:13px; line-height:1.45}
+  .note {margin:4px 0 8px; font-size:12px}
+  .note p {margin-top:4px}
+  .buttons button,.primary,#prompt {min-height:43px; font-size:15px}
+  dialog {padding:14px 20px}
+  dialog h2 {font-size:23px; margin-block:4px}
+  dialog p {font-size:14px; margin:5px 0 10px}
+}
+@media(orientation:landscape) and (max-width:619px) and (min-width:460px) {
+  main {--board:min(49vw,calc(100svh - 54px)); column-gap:10px}
+  header {gap:4px}
+  header button,header a {min-width:31px; height:33px; border-radius:9px}
+  .tools {gap:3px}
+  h1 {font-size:clamp(14px,3vw,17px); white-space:nowrap}
+  .levels {margin-top:5px}
+  nav {gap:3px}
+  nav button {height:30px; border-radius:8px}
+  .info {margin-top:9px}
+  h2 {font-size:15px}
+  #tip {font-size:12px}
+  .buttons {gap:4px}
+  .buttons button {min-width:0; padding:0; font-size:12px}
+  .buttons button svg {display:none}
+  .buttons button.dir {font-size:18px}
+  .stats {font-size:12px}
+  .buttons button,.primary,#prompt {min-height:39px}
+  #prompt {font-size:12px}
+}
+@media(orientation:portrait) and (max-height:535px) {
+  main {--board:min(92vw,max(204px,calc(100svh - 239px))); padding-block:4px}
+  header button,header a {min-width:34px; height:34px}
+  .info {margin-block:5px}
+  #tip {font-size:12px; line-height:1.3}
+  .stats {height:27px}
+  .buttons button,.primary,#prompt {min-height:40px}
+  nav button {height:30px}
+}
+@media(max-height:430px) { .note {display:none} }
+@media(prefers-reduced-motion:reduce) {* {transition:none!important}}

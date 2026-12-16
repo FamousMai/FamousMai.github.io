@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080a16">
 <meta name="google-adsense-account" content="ca-pub-7909903739221727">
-<meta name="description" content="MAI ARCADE 游戏大厅，八款在线小游戏，支持键盘和触屏操作。选择赛车、格斗、方块、消除等游戏，挑战自己的最高分。">
+<meta name="description" content="MAI ARCADE 游戏大厅，28 款在线小游戏，支持键盘和触屏操作。进入轻挑战，体验 20 款六关小游戏，或重温赛车、格斗、消除等经典街机。">
 <link rel="stylesheet" href="/privacy-controls.css">
 <script defer src="/services.js"></script>
 <title>游戏大厅 · MAI ARCADE</title>
@@ -29,13 +29,9 @@ h1{font-size:clamp(24px,3.8svh,36px);letter-spacing:.04em;font-weight:900}
 .devices svg+svg{margin-left:16px}
 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2.3svh,25px)}
 a{--accent:#d4afff;--dark:#200b49;--tone:#291942;position:relative;border-radius:20px;background:linear-gradient(113deg,var(--tone),#14132a);color:inherit;text-decoration:none;isolation:isolate;overflow:hidden;box-shadow:0 15px 38px #0003;transition:transform .23s,box-shadow .23s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-a:nth-child(2){--accent:#6aeeff;--dark:#042039;--tone:#10294a}
-a:nth-child(3){--accent:#ff9dc8;--dark:#430e36;--tone:#3a1a3e}
-a:nth-child(4){--accent:#ffcf82;--dark:#3d1907;--tone:#3d2531}
 a:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #c9cfff38;transition:border-color .25s;pointer-events:none}
 canvas{width:100%;height:100%;display:block;object-fit:cover;transition:transform .48s}
 .pic{overflow:hidden;position:relative;aspect-ratio:2.22}
-.num{position:absolute;top:8%;left:4%;background:#0c0b23c2;color:#fff;padding:5px 9px;font-size:12px;border:1px solid #ffffff63;border-radius:6px;letter-spacing:.08em;transform:skewX(-8deg)}
 .entry{position:relative;padding:3.8% 5% 4.3%;justify-content:space-between;gap:6px}
 h2{font-size:clamp(21px,min(2.35vw,3.25svh),31px);letter-spacing:.03em;font-weight:900;margin:4px 0 5px;line-height:1.22}
 b{display:block;color:var(--accent);font-size:clamp(11px,1.35svh,14px)}
@@ -47,15 +43,8 @@ a:active .play{transform:translateY(2px);box-shadow:none}
 a:focus-visible{outline:3px solid white;outline-offset:5px}
 main{width:min(92%,1340px,146svh);padding-block:3svh 4svh}
 section{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.35svh,25px)}
-a:nth-child(1){--accent:#e0ff36;--dark:#151812;--tone:#26273b}
-a:nth-child(2){--accent:#50ffda;--dark:#042427;--tone:#102f3f}
-a:nth-child(3){--accent:#d4afff;--dark:#200b49;--tone:#291942}
-a:nth-child(4){--accent:#6aeeff;--dark:#042039;--tone:#10294a}
-a:nth-child(5){--accent:#ff9dc8;--dark:#430e36;--tone:#3a1a3e}
-a:nth-child(6){--accent:#ffcf82;--dark:#3d1907;--tone:#3d2531}
 a{border-radius:16px}.pic{aspect-ratio:1.76}
-.num{display:none}
-a:nth-child(-n+2) .num{display:block;left:5%;top:8%;font-size:11px;font-weight:1000;background:var(--accent);color:var(--dark);border:0;padding:4px 9px;border-radius:3px;letter-spacing:.07em}
+
 h2{font-size:clamp(20px,min(2vw,3.35svh),29px)}
 .entry{padding:4.5% 5% 5.1%}
 .play{padding:.82em .99em;font-size:clamp(13px,min(1.27vw,1.87svh),17px);border-radius:9px}
@@ -68,7 +57,7 @@ main{width:min(93%,780px);padding:max(2svh,env(safe-area-inset-top)) 0 max(2.6sv
 section{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2.7vw,18px)}
 header{margin-bottom:clamp(13px,2.4svh,24px)}.logo{gap:10px;flex:1}.logo svg{width:38px}.devices{display:none}.brand{margin-left:auto;font-size:clamp(10px,2.8vw,14px);border:0;padding:0}h1{font-size:clamp(21px,6.4vw,32px)}
 a{border-radius:13px}.pic{aspect-ratio:auto;height:clamp(91px,min(16.45svh,36vw),240px)}
-a:nth-child(-n+2) .num{font-size:9px;letter-spacing:.06em;padding:3px 6px;top:8%;left:7%}
+
 .entry{padding:6.1% 7% 6.8%}
 h2{font-size:clamp(17px,4.7vw,25px);margin:3px 0 0;letter-spacing:0}
 p{font-size:clamp(11px,2.8vw,15px);letter-spacing:-.025em;white-space:nowrap;margin-top:5px}
@@ -86,12 +75,12 @@ section{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}header{margin-bot
 h1{font-size:20px}.brand{font-size:10px}.devices{display:none}
 .pic{aspect-ratio:auto;height:25svh}.entry{padding:8px 5% 9px}h2{font-size:17px;margin:2px 0 0}b{font-size:9px}p{display:none}
 .play{position:static;font-size:0;transform:none!important;border-radius:50%;width:30px;height:30px;padding:0;box-shadow:none}.play:before{font-size:13px;margin-left:2px}
-a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
+a{border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){a,canvas{transition:none}}
 
 .night{
- order:-1;grid-column:1/-1;--accent:#ffcd4f;--dark:#20112a;--tone:#271844;
+ grid-column:1/-1;--accent:#ffcd4f;--dark:#20112a;--tone:#271844;
  display:flex;align-items:center;min-height:clamp(175px,17.8vw,245px);
  background:linear-gradient(108deg,#362057,#17132e 43%,#020316);
 }
@@ -99,7 +88,7 @@ a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
 .night .pic:after{content:'';position:absolute;inset:0;background:linear-gradient(103deg,#21163c 0%,#21163600 25%)}
 .night .entry{display:flex;flex-direction:column;text-align:left;align-items:flex-start;gap:clamp(10px,1.28vw,17px);padding:1.65% 0 1.95% 3.2%;width:auto}
 .night b{display:flex;align-items:center;gap:.95em;font-size:clamp(11px,1.1vw,15px)}
-.night b:before{content:'NEW';font-size:.84em;letter-spacing:.06em;color:#25112d;background:var(--accent);padding:.26em .6em;border-radius:3px;transform:skewX(-7deg)}
+.night b:before{content:'对战';font-size:.84em;letter-spacing:.06em;color:#25112d;background:var(--accent);padding:.26em .6em;border-radius:3px;transform:skewX(-7deg)}
 .night h2{font-size:clamp(28px,3.45vw,49px);font-style:italic;letter-spacing:.04em;line-height:1.17;margin:6px 0}
 .night p{font-size:clamp(13px,1.34vw,17px);color:#e6dcff}
 .night .play{position:static;transform:none!important;border-radius:8px;padding:.68em 1.09em;font-size:clamp(13px,1.29vw,17px);width:auto;height:auto}
@@ -122,9 +111,10 @@ a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
 .night .play{font-size:0;border-radius:50%;width:31px;height:31px}
 .night .play:before{font-size:12px}
 }
-.night.fight100{order:-2;--accent:#ff885c;--dark:#231128;background:linear-gradient(104deg,#422840,#191a31 32%)}
+.night.fight100{--accent:#ff885c;--dark:#231128;background:linear-gradient(104deg,#422840,#191a31 32%)}
 .fight100 .pic svg{display:block;width:100%;height:100%;transition:transform .48s}
 .fight100 .pic:after{background:linear-gradient(95deg,#191a31 2%,#191a31c9 9%,transparent 29%)}
+.fight100 b:before{content:"闯关"}
 .fight100 p{color:#fbe6e2}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.fight100:hover svg{transform:scale(1.044)}}
 @media(max-width:780px){
@@ -137,6 +127,8 @@ a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
 footer.site-privacy a{background:none;box-shadow:none;transform:none;border-radius:0}
 footer.site-privacy a:after{display:none}
 </style>
+<link rel="stylesheet" href="./mini/lobby.css">
+<script type="module" src="./mini/lobby.js"></script>
 </head>
 <body>
 <main>
@@ -147,19 +139,14 @@ footer.site-privacy a:after{display:none}
 </div>
 <div class="devices"><svg viewBox="0 0 28 20"><rect x="1" y="2" width="26" height="16" rx="3"/><path d="M5 6h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M5 10h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M9 14h10"/></svg>键盘<svg viewBox="0 0 15 21"><rect x="1" y="1" width="13" height="19" rx="2.5"/><path d="M6 17h3"/></svg>触屏</div>
 </header>
+<nav class="categories" aria-label="游戏分类">
+  <button type="button" data-view="all" aria-pressed="true">全部<span>28</span></button>
+  <button type="button" data-view="mini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10M19 0q.5 4 5 5-4.5 1-5 5-.5-4-5-5 4.5-1 5-5"/></svg>轻挑战<span>20</span></button>
+  <button type="button" data-view="arcade" aria-pressed="false">经典街机<span>8</span></button>
+  <span class="journey" hidden></span>
+  <button type="button" class="shuffle" aria-label="随机玩一款" title="随机玩一款"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.65"/><circle cx="16" cy="8" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="8" cy="16" r="1.65"/><circle cx="16" cy="16" r="1.65"/></svg><span>随机玩一款</span></button>
+</nav>
 <section aria-label="选择游戏">
-<a href="./neon-drift/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas><span class="num">NEW</span></div>
-<div class="entry"><div><b>NEON DRIFT</b><h2>霓虹狂飙</h2><p>超跑甩尾，氮气加速超车</p></div><span class="play">开始游戏</span></div></a>
-<a href="./prism-break/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas><span class="num">NEW</span></div>
-<div class="entry"><div><b>PRISM BREAK</b><h2>棱镜裂变</h2><p>瞄准弹射，击碎水晶阵列</p></div><span class="play">开始游戏</span></div></a>
-<a href="./neon-drop/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas><span class="num">01</span></div>
-<div class="entry"><div><b>NEON DROP</b><h2>霓虹方块</h2><p>旋转拼合，挑战连消高分</p></div><span class="play">开始游戏</span></div></a>
-<a href="./star-raid/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas><span class="num">02</span></div>
-<div class="entry"><div><b>STAR RAID</b><h2>星阵突袭</h2><p>集结机群，激战十关首领</p></div><span class="play">开始游戏</span></div></a>
-<a href="./jelly-pop/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas><span class="num">03</span></div>
-<div class="entry"><div><b>JELLY POP</b><h2>果冻爆爆</h2><p>轻点同色，引爆连锁星星</p></div><span class="play">开始游戏</span></div></a>
-<a href="./cat-stack/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas><span class="num">04</span></div>
-<div class="entry"><div><b>CAT STACK</b><h2>猫猫叠高高</h2><p>对准落下，叠起猫猫塔</p></div><span class="play">开始游戏</span></div></a>
 <a class="night fight100" href="./fight-100/" aria-label="我要打一百个，火柴人百人闯关与无限连战。翻桌飞踢、转身反击、过肩摔。支持键盘和触屏。开始游戏">
 <div class="pic">
 <svg aria-hidden="true" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
@@ -200,9 +187,105 @@ footer.site-privacy a:after{display:none}
 </svg>
 </div>
 <div class="entry"><div><b>FIGHT 100</b><h2>我要打一百个</h2><p>火柴人闯关 · 无限连战</p></div><span class="play">开始游戏</span></div></a>
+<!-- picks:start -->
+<a class="mini" data-id="lotus-hop" style="--accent:#a4f996;--tone:#143831" href="./lotus-hop/">
+  <div class="pic"><img src="./lotus-hop/cover.webp" width="960" height="540" loading="eager" decoding="async" alt=""><span class="genre">时机</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>LOTUS HOP</b><h2>荷塘轻功</h2><p>蓄力跳上漂移的荷叶</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="ice-mail" style="--accent:#8ee9ff;--tone:#173452" href="./ice-mail/">
+  <div class="pic"><img src="./ice-mail/cover.webp" width="960" height="540" loading="eager" decoding="async" alt=""><span class="genre">路线</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>ICE MAIL</b><h2>冰川邮差</h2><p>滑到底，收齐信再回家</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="cloud-dive" style="--accent:#ffbe85;--tone:#492439" href="./cloud-dive/">
+  <div class="pic"><img src="./cloud-dive/cover.webp" width="960" height="540" loading="eager" decoding="async" alt=""><span class="genre">飞行</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>PAPER GLIDER</b><h2>追风纸翼</h2><p>借风穿过山谷石门</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="drum-fest" style="--accent:#ff997b;--tone:#481c32" href="./drum-fest/">
+  <div class="pic"><img src="./drum-fest/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">节奏</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>DRUM FEST</b><h2>狸猫鼓会</h2><p>左右合拍，接住切分音</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="canal" style="--accent:#d5f478;--tone:#263828" href="./canal/">
+  <div class="pic"><img src="./canal/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">解谜</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>BLOOM CANAL</b><h2>花园水渠</h2><p>转动水渠，让花园盛开</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="moon-lander" style="--accent:#ccbeff;--tone:#292449" href="./moon-lander/">
+  <div class="pic"><img src="./moon-lander/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">操控</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>MOON LANDER</b><h2>月面着陆</h2><p>逆风减速，稳稳落地</p></div><span class="play">开始游戏</span></div>
+</a>
+<!-- picks:end -->
 <a class="night" href="./night-clash/index.html?v=4">
 <div class="pic"><canvas id="night-cover" width="1440" height="810" aria-hidden="true"></canvas></div>
 <div class="entry"><div><b>NIGHT CLASH</b><h2>霓街乱斗</h2><p>浮空连招，好友对战</p></div><span class="play">开始游戏</span></div></a>
+<a style="--accent:#e0ff36;--dark:#151812;--tone:#26273b" href="./neon-drift/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
+<div class="entry"><div><b>NEON DRIFT</b><h2>霓虹狂飙</h2><p>超跑甩尾，氮气加速超车</p></div><span class="play">开始游戏</span></div></a>
+<a style="--accent:#50ffda;--dark:#042427;--tone:#102f3f" href="./prism-break/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
+<div class="entry"><div><b>PRISM BREAK</b><h2>棱镜裂变</h2><p>瞄准弹射，击碎水晶阵列</p></div><span class="play">开始游戏</span></div></a>
+<a style="--accent:#d4afff;--dark:#200b49;--tone:#291942" href="./neon-drop/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
+<div class="entry"><div><b>NEON DROP</b><h2>霓虹方块</h2><p>旋转拼合，挑战连消高分</p></div><span class="play">开始游戏</span></div></a>
+<a style="--accent:#6aeeff;--dark:#042039;--tone:#10294a" href="./star-raid/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
+<div class="entry"><div><b>STAR RAID</b><h2>星阵突袭</h2><p>集结机群，激战十关首领</p></div><span class="play">开始游戏</span></div></a>
+<a style="--accent:#ff9dc8;--dark:#430e36;--tone:#3a1a3e" href="./jelly-pop/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
+<div class="entry"><div><b>JELLY POP</b><h2>果冻爆爆</h2><p>轻点同色，引爆连锁星星</p></div><span class="play">开始游戏</span></div></a>
+<a style="--accent:#ffcf82;--dark:#3d1907;--tone:#3d2531" href="./cat-stack/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
+<div class="entry"><div><b>CAT STACK</b><h2>猫猫叠高高</h2><p>对准落下，叠起猫猫塔</p></div><span class="play">开始游戏</span></div></a>
+<!-- mini:start -->
+<a class="mini" data-id="macarons" style="--accent:#ffa6cc;--tone:#412349" href="./macarons/">
+  <div class="pic"><img src="./macarons/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">整理</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>MACARON MIX</b><h2>甜点分装</h2><p>腾挪空间，分好马卡龙</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="orbit-link" style="--accent:#98d5ff;--tone:#182a53" href="./orbit-link/">
+  <div class="pic"><img src="./orbit-link/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">预判</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>ORBIT LINK</b><h2>引力接力</h2><p>沿切线飞向下一颗星</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="bay-putt" style="--accent:#89ffda;--tone:#12393e" href="./bay-putt/">
+  <div class="pic"><img src="./bay-putt/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">运动</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>BAY PUTT</b><h2>一杆入湾</h2><p>借岸反弹，绕障进洞</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="firefly" style="--accent:#faff96;--tone:#223331" href="./firefly/">
+  <div class="pic"><img src="./firefly/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">记忆</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>FIREFLY ECHO</b><h2>萤火回声</h2><p>记住萤火虫的闪光顺序</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="night-ferry" style="--accent:#82e7fa;--tone:#143456" href="./night-ferry/">
+  <div class="pic"><img src="./night-ferry/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">调度</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>NIGHT FERRY</b><h2>海港调度</h2><p>切换航标，引船归港</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="rice-run" style="--accent:#ffc384;--tone:#432636" href="./rice-run/">
+  <div class="pic"><img src="./rice-run/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">推理</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>RICE EXPRESS</b><h2>饭团快递</h2><p>推好餐盒，小心墙角</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="snow-turn" style="--accent:#9be7ff;--tone:#1a3353" href="./snow-turn/">
+  <div class="pic"><img src="./snow-turn/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">运动</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>SNOW TURN</b><h2>雪道穿旗</h2><p>压弯绕桩，滑出漂亮弧线</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="star-quilt" style="--accent:#ffacf3;--tone:#39214a" href="./star-quilt/">
+  <div class="pic"><img src="./star-quilt/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">连线</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>DREAM LOOM</b><h2>彩线织梦</h2><p>同纹连线，填满织板</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="twin-rail" style="--accent:#78fce4;--tone:#133844" href="./twin-rail/">
+  <div class="pic"><img src="./twin-rail/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">跑酷</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>AURORA RAIL</b><h2>极光双轨</h2><p>翻转重力，穿越冰洞</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="tea-rush" style="--accent:#ffc87f;--tone:#442f2b" href="./tea-rush/">
+  <div class="pic"><img src="./tea-rush/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">经营</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>TEA RUSH</b><h2>茶铺快手</h2><p>记配方，赶在打烊前出杯</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="light-shift" style="--accent:#e3c0ff;--tone:#2e1952" href="./light-shift/">
+  <div class="pic"><img src="./light-shift/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">烧脑</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>STAR SHIFT</b><h2>星灯棋局</h2><p>翻转十字，点亮星阵</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="dial" style="--accent:#ffdf83;--tone:#3b2437" href="./dial/">
+  <div class="pic"><img src="./dial/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">反应</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>CLOCKWORK</b><h2>钟楼密锁</h2><p>扣准齿轮，解开变速锁</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="sum-trail" style="--accent:#a2f9be;--tone:#143930" href="./sum-trail/">
+  <div class="pic"><img src="./sum-trail/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">数字</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>SUM TRAIL</b><h2>凑个整</h2><p>串起数字，凑齐目标数</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="mini" data-id="tile-dock" style="--accent:#ffc692;--tone:#25364f" href="./tile-dock/">
+  <div class="pic"><img src="./tile-dock/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">拼图</span><span class="cleared" hidden></span></div>
+  <div class="entry"><div><b>TILE DOCK</b><h2>积木码头</h2><p>旋转货箱，拼满船舱</p></div><span class="play">开始游戏</span></div>
+</a>
+<!-- mini:end -->
 </section>
 <aside hidden class="lobby-ad" aria-label="广告">
   广告
@@ -816,7 +899,19 @@ function drawOrb(c,x,y,r){
  c.beginPath();c.ellipse(-r*.27,-r*.5,r*.35,r*.19,-.4,0,7);c.fillStyle='#fff';c.fill();c.restore()
 }
 
-document.querySelectorAll('canvas:not(#night-cover)').forEach((el,i)=>{
+// Avoid allocating the seven large classic posters on direct visits to 轻挑战.
+function whenArcadeVisible(canvas, draw) {
+  if (!('IntersectionObserver' in window)) { draw(); return; }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      draw();
+    }
+  }, {rootMargin:'440px'});
+  observer.observe(canvas);
+}
+const arcadeCovers = document.querySelectorAll('canvas:not(#night-cover)');
+whenArcadeVisible(arcadeCovers[0], () => arcadeCovers.forEach((el,i)=>{
 const n=(i+4)%6;
 const c=el.getContext('2d');c.scale(2,2);
 let seed=3698;
@@ -1063,10 +1158,10 @@ drone(248,59,61,0);drone(508,72,128,1);drone(587,179,70,2);
 ship(120,203,89);ship(476,300,114);beam(340,268,44,316,'#05eaff');beam(249,202,44,258,'#05eaff');ship(316,192,249)}
 for(let i=0;i<53;i++){let x=r()*680,y=r()*400;if(Math.abs(x-320)>120)beam(x,y,1+r()*5,6+r()*36,'#ffad48')}
 }
-})
+}));
 </script>
 <script>
-;(()=>{
+whenArcadeVisible(document.getElementById('night-cover'), () => {
 // Inked city backdrops. Cache static linework, then animate the street lights.
 function drawStage(c,t,stage=0){
  const all=drawStage.cache||(drawStage.cache=[]),n=(stage%3+3)%3|0,port=n===1,roof=n===2;
@@ -1580,7 +1675,7 @@ for(let j=0;j<20;j++){
 }
 c.fill()
 c.restore()
-})();
+});
 </script>
 </body>
 </html>
