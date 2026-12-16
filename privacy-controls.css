@@ -1,0 +1,69 @@
+.site-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+  font-size: 13px;
+  color: #b9bedb;
+}
+.site-privacy a, .site-privacy button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 10px 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.site-privacy :is(button,a):hover { color: white; text-decoration: underline }
+.privacy-panel:not([hidden]) {
+  position: sticky;
+  bottom: max(12px,env(safe-area-inset-bottom));
+  width: min(94%, 870px);
+  max-height: 85svh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px 22px;
+  z-index: 5;
+  margin: 16px auto max(12px,env(safe-area-inset-bottom));
+  padding: 16px 20px;
+  background: #16182dfc;
+  border: 1px solid #555c89;
+  border-radius: 18px;
+  box-shadow: 0 12px 42px #05061180;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cdd4ee;
+  text-align: left;
+}
+.privacy-copy { flex: 1 }
+.privacy-copy strong { font-size: 16px; color: white }
+.privacy-copy a {
+  color: #aee6ff; text-decoration: underline; background: none;
+  border-radius: 0; box-shadow: none; white-space: nowrap;
+}
+.privacy-copy a::after { display: none }
+.privacy-options:not([hidden]) { display: flex; gap: 22px; margin-top: 8px }
+.privacy-options label { display: flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer }
+.privacy-options input { width: 17px; height: 17px; margin: 0; accent-color: #ab9dff }
+.privacy-actions { display: flex; flex-wrap: wrap; gap: 8px }
+.privacy-actions button {
+  border-radius: 9px;
+  border: 1px solid #777da2;
+  background: #2b3052;
+  padding: 8px 13px;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  min-height: 42px;
+}
+.privacy-actions button:hover { background: #404771 }
+.privacy-actions [data-action=customize] { border-color: transparent; background: none; color: #d0d5f7 }
+.privacy-actions [data-action=save] { background: #bfb3ff; color: #15192b }
+@media(max-width: 760px) {
+  .privacy-panel:not([hidden]) { flex-direction: column; align-items: stretch; padding: 12px 15px; font-size: 13px }
+  .privacy-actions button { flex: 1; padding: 6px 3px }
+}

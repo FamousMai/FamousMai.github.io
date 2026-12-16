@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a16">
+  <meta name="referrer" content="no-referrer">
+  <meta name="google-adsense-account" content="ca-pub-7909903739221727">
+  <title>隐私说明 · MAI ARCADE</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    :root { color-scheme: dark }
+    body {
+      margin: 0;
+      color: #cdd0e8;
+      background: radial-gradient(ellipse at 10% 0%, #40205e75, transparent 48%),
+                  radial-gradient(ellipse at 95% 85%, #17396766, transparent 48%), #090a16;
+      font: 1rem/1.85 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main {
+      width: min(100%, 48rem);
+      margin: auto;
+      padding: max(1.25rem, env(safe-area-inset-top)) max(5%, env(safe-area-inset-right))
+               max(2.5rem, env(safe-area-inset-bottom)) max(5%, env(safe-area-inset-left));
+    }
+    @media (min-width: 48rem) { main { padding-inline: 2rem } }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap }
+    header { margin-bottom: clamp(1.5rem, 5vw, 3rem) }
+    .brand { color: #b3abfa; font: italic 900 .8rem Arial, sans-serif; letter-spacing: .14em }
+    a { color: #96e6fc; text-underline-offset: .25em }
+    a:hover { color: #fff }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
+    .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; color: #ebeaff }
+    .back::before { content: "←"; margin-right: .5em; color: #b3abfa }
+    h1, h2, strong { color: #faf9ff }
+    h1 { margin: 0 0 1rem; font-size: clamp(2rem, 6vw, 2.65rem); line-height: 1.25; letter-spacing: .04em }
+    h2 { margin: 0; font-size: 1.2rem; line-height: 1.5 }
+    p { margin: .6rem 0 0 }
+    .choice {
+      padding: 1rem 1.2rem;
+      background: linear-gradient(115deg, #392756, #17213e);
+      border: 1px solid #b1aeff45;
+      border-radius: 14px;
+      color: #e8e8fc;
+    }
+    section { padding-block: 1.5rem; border-bottom: 1px solid #ccd0ff26 }
+    footer { padding-top: 1rem; font-size: .92rem }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back" href="/game/">返回游戏大厅</a>
+      <span class="brand" lang="en">MAI ARCADE</span>
+    </header>
+    <h1>隐私说明</h1>
+    <p class="choice"><strong>拒绝统计和广告，仍可玩所有游戏。</strong>这两项可以分别选择。只有在本站已配置对应服务且你同意后，页面才会加载该服务。你可以随时在<a href="/">首页</a>或<a href="/game/">游戏大厅</a>底部的「隐私设置」中更改选择。</p>
+
+    <section>
+      <h2>浏览器保存了什么</h2>
+      <p>无需注册即可玩游戏。浏览器会在本地保存你的隐私选择、游戏成绩和音效等偏好。部分游戏还会保存关卡进度、成就、未完成的对局或赛车回放轨迹。</p>
+      <p>你可以在浏览器设置中清除本站的 Cookie 和网站数据。这也会清除本地存档和隐私选择。若只想撤回同意，请使用「隐私设置」。</p>
+    </section>
+
+    <section>
+      <h2>访问统计</h2>
+      <p>同意统计后，首页、大厅和游戏页可通过 Google Analytics 4 统计访问量，了解哪些游戏受欢迎。Google 可能接收页面路径、设备和浏览器信息，并使用<a href="https://support.google.com/analytics/answer/11397207?hl=zh-Hans">第一方 Cookie</a> 区分访问者和访问次数。</p>
+      <p>本站向统计服务提供的页面地址会去除查询参数和井号后的内容。统计功能关闭了 Google 信号和广告个性化。</p>
+    </section>
+
+    <section>
+      <h2>大厅广告</h2>
+      <p>同意广告后，只有游戏大厅会加载 Google AdSense 展示广告。Google 及其<a href="https://support.google.com/admanager/answer/94149?hl=zh-Hans">第三方广告合作伙伴</a>可能读写 Cookie，使用网络信标、IP 地址及其他标识符来投放广告、衡量效果和防范欺诈。根据你的设置，他们也可能依据你访问本站和其他网站的记录投放个性化广告。</p>
+      <p>查看 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用合作网站的数据</a>。你可以在 <a href="https://www.google.com/settings/ads">Google 广告设置</a>中关闭个性化广告，或通过 <a href="https://optout.aboutads.info/">WebChoices</a> 退出部分第三方的个性化广告。</p>
+    </section>
+
+    <section>
+      <h2>好友对战与分享</h2>
+      <p>《霓街乱斗》在创建、加入或恢复好友对战时，会在当前标签页的会话存储中保存房号、席位和对局状态，方便断线重连。游戏通过 PeerJS 配对，借助 Cloudflare 和 Google 的网络服务建立 WebRTC 连接，必要时通过 PeerJS 中继传输操作和对局数据。连接服务商和对手可能获知你的 IP 地址。请只向信任的好友分享房号或邀请链接。</p>
+      <p>点击分享或复制时，游戏会调用系统分享功能，或将成绩、游戏链接或邀请链接写入剪贴板。由你选择发送给谁。</p>
+    </section>
+
+    <section>
+      <h2>网站托管</h2>
+      <p>本站由 <a href="https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> 托管。为保障安全，GitHub 会记录并保存访客的 IP 地址，无论你是否同意统计或广告。</p>
+    </section>
+    <footer>
+      <a class="back" href="/game/">返回游戏大厅</a>
+      <a href="/">前往首页</a>
+    </footer>
+  </main>
+</body>
+</html>

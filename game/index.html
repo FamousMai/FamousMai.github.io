@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080a16">
+<meta name="google-adsense-account" content="ca-pub-7909903739221727">
+<meta name="description" content="MAI ARCADE 游戏大厅，八款在线小游戏，支持键盘和触屏操作。选择赛车、格斗、方块、消除等游戏，挑战自己的最高分。">
+<link rel="stylesheet" href="/privacy-controls.css">
+<script defer src="/services.js"></script>
 <title>游戏大厅 · MAI ARCADE</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%239486ff' d='M5 5h22v4h4v18h-7v-5H8v5H1V9h4z'/%3E%3Cpath fill='white' d='M5 13h10v3H5zM8 10h4v9H8zM22 10h4v4h-4zM18 15h4v4h-4z'/%3E%3C/svg%3E">
 <style>
@@ -128,6 +132,10 @@ a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
 .fight100 .pic{left:35%}
 .fight100 .pic:after{background:linear-gradient(98deg,#191a31 5%,#191a31da 15%,transparent 36%)}
 }
+.lobby-ad{width:100%;margin:48px auto 0;text-align:center;font-size:12px;color:#b7bfdb}
+.lobby-ad:has(ins[data-ad-status="unfilled"]){display:none}
+footer.site-privacy a{background:none;box-shadow:none;transform:none;border-radius:0}
+footer.site-privacy a:after{display:none}
 </style>
 </head>
 <body>
@@ -196,6 +204,12 @@ a{border-radius:12px}a:nth-child(-n+2) .num{font-size:9px}
 <div class="pic"><canvas id="night-cover" width="1440" height="810" aria-hidden="true"></canvas></div>
 <div class="entry"><div><b>NIGHT CLASH</b><h2>霓街乱斗</h2><p>浮空连招，好友对战</p></div><span class="play">开始游戏</span></div></a>
 </section>
+<aside hidden class="lobby-ad" aria-label="广告">
+  广告
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7909903739221727"
+       data-ad-slot="5943731747" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</aside>
+<footer class="site-privacy"><a href="/privacy.html">隐私说明</a></footer>
 </main>
 <script>
 window.FleetArt = (() => {
