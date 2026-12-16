@@ -116,12 +116,12 @@ body.mobile{--red:#f03818;--ink:#171a1e;--edge:max(12px,env(safe-area-inset-left
 // All sounds are built on demand. A punch consists of several resonant
 // surfaces arriving milliseconds apart. The room is shared by all actors.
 const audioFX=(()=>{
-  let ac,input,master,muted=false,playing=false,band=null;
+  let ac,input,master,muted=false,playing=false,band=null,lastRoll=null;
   const rate=32000, ms=32, rad=2*Math.PI/rate, beat=15/148;
   const cache=new Map(),voices=new Map();
   const random=()=>Math.random()*2-1;
   const lengths={
-    drumL:142,drumR:128,drumHard:145,breakHit:437,
+    drumL:114,drumR:114,drumHard:157,breakHit:437,
     pass:118,shoulder:235,charge:151,quake:362,quakeHit:215,focus:388,decisive:878,
     jab:176,elbow:185,knee:228,palm:227,hook:234,kick:222,heavy:282,slam:374,
     whip:235,staff:244,chain:344,throw:414,finish:736,swing:157,step:135,
@@ -197,38 +197,49 @@ const audioFX=(()=>{
       noise(t,47,7140,3890,.77,.482*v,.5);
     }
     switch(k){
-      // A matched pair of short, pitched impacts. Upper partials keep the pulse
-      // audible on a small speaker even without the lowest octave.
+      // A blunt attack on the short stroke, a resonant second fist, and a
+      // longer accent on the fourth. The first few harmonics carry on phones.
       case 'drumL':case 'drumR':case 'drumHard':{
-        const hard=k==='drumHard',p=k==='drumL'?1.055:hard?.88:.965;
-        const v=hard?1.14:k==='drumL'?1:.962;
-        const high=k==='drumL';
-        noise(0,18,4800*p,1480*p,.89,.62*v,.22,4);
-        noise(3,107,3060,2350,4.7,high?.719:.378,3.4,4.5);
-        noise(5,102,2540,2870,6.1,hard?.73:high?.394:.285,11,4.14);
-        noise(12,46,4172,1950,2.3,high?.55:.39,.85);
-        noise(18+3*random(),113,2810,2190,5.2,high?.397:.33,9,3.58);
-        noise(11,102,189,96,3.4,.442*v,4,4.3);
-        noise(.65,42,3210*p,2140*p,4.4,.54*v,.61,3.75);
-        noise(2,54,2560*p,2530*p,5.9,.39*v,2.6,4.57);
-        noise(1,59,1490*p,534*p,1.85,.34*v,.93,4.31);
-        noise(3,81,334*p,139*p,1.28,.43*v,2.5,4);
-        tone(.4,109,329*p,128*p,high?.608:.748,9,1.4,3.87);
-        tone(1,99,475*p,high?278:226,high?.271:.46,7,1.9,4.03);
-        tone(4,113,289*p,hard?141:high?196:160,hard?.681:high?.439:.633,6,2.9,3.68);
-        tone(5,117,615*p,high?503:402,high?.226:.325,7,3.5,3.64);
-        tone(7,106,422*p,hard?189:high?323:262,hard?.48:.304,4,4.1,3.83);
-        noise(14,108,731*p,364*p,2.2,.223,7,4.4);
-        tone(2,90,660*p,403*p,.15,7,2.6,4.08);
-        if(hard){tone(3,121,201,69,.74,16,1.4,4.1);noise(6,81,3437,2214,2.65,.38,1.52)}
+        const hard=k==='drumHard',lead=k==='drumL';
+        const p=lead?1.035:hard?.91:.982,edge=hard?1.21:lead?.69:1.1;
+        noise(0,11,4290,2130,.86,.41,.21);
+        noise(.3,28,1740*p,996*p,2.2,.51*edge,.57);
+        noise(1.3,37,1937*p,1370*p,4.3,.66*edge,2.31,3.97);
+        noise(3.4,49,3080,2350,5.4,.59*edge,5.2,4.51);
+        noise(9+random(),42,2350*p,1742*p,4.7,.46*edge,2.4,4.3);
+        noise(15,51,2820,2190,6.1,hard?.62:.41,4.32,4.01);
+        noise(1,45,467*p,221,1.9,.47,3.31,4.85);
+        noise(.3,78,245,108,2.8,.52,3.42,5.48);
+        tone(.25,78,421*p,lead?249:198,.78,3.61,1.27,4.96);
+        tone(1,61,680*p,lead?501:406,.28,3.6,1.84,4.61);
+        tone(3.4,71,519*p,hard?293:341,.22,3.4,1.59,5.2);
+        tone(0,82,229*p,lead?117:92,.83,5.35,1.52,4.73);
+        tone(2.5,89,142*p,hard?69:82,hard?.78:.59,4.9,3.2,5.46);
+        noise(4,86,121,67,3.4,.59,5.4,5.35);
+        if(!lead){
+          // A second, broader pressure pulse gives the pairs a body sound.
+          noise(2,69,291,96,1.7,.48,3.77,4.68);
+          noise(12,46,3130,2111,3.4,.61,1.22,4.11);
+          noise(9,68,2630,2310,5.15,.36,11,4.12);
+        }
+        if(hard){
+          tone(3,136,150,63,.78,7.6,2.9,4.66);
+          noise(1,64,3280,2310,3.7,.82,5.4,3.93);
+          noise(8,83,2970,2070,5.7,.76,7.3,3.91);
+          noise(17,49,2380,1650,4.5,.68,4.7,4.31);
+          noise(20,88,2760,2164,6.2,.46,9.4,4.2);
+          noise(1,53,1260,482,1.8,.52,1.71,4);
+          noise(12,78,389,97,1.53,.61,6,4.46);
+        }
         break;
       }
       case 'breakHit':
         smack(0,1.22,.91);shove(1,1.12,.8);
         noise(.1,35,6800,1587,1.01,.91,.34);
-        tone(3,303,245,55,.82,16,1.3,4.17);
+        tone(.5,134,318,104,.67,6,1.3,4.85);
+        tone(3,303,235,53,.96,14,1.3,4.17);
         tone(6,137,475,168,.42,13,4.5,4.52);
-        noise(17,286,138,62,1.12,.71,10);noise(28,262,2786,607,2.8,.47,10);
+        noise(14,245,133,57,1.47,.75,8);noise(28,262,2786,607,2.8,.47,10);
         noise(97,325,790,134,1.55,.24,45);break;
       case 'pass':
         noise(0,115,1260,199,5.4,.218,30,5);
@@ -407,9 +418,10 @@ const audioFX=(()=>{
           a[j]=v
         }
       }
-      eq(530,.73,-5.5);eq(2570,2.2,1.3);
+      if(k.startsWith('drum')){eq(540,1,-3.4);eq(136,.85,1.65)}
+      else{eq(530,.73,-5.5);eq(2570,2.2,1.3)}
     }
-    const kit=musicKit.test(k),wet=k.startsWith('drum')?.079:kit?.09:k==='decisive'?.22:.109;
+    const kit=musicKit.test(k),wet=k.startsWith('drum')?.052:kit?.09:k==='decisive'?.22:.109;
     const b=ac.createBuffer(2,a.length+ms*135,rate);
     for(let c=0;c<2;c++){
       const data=b.getChannelData(c);
@@ -446,7 +458,7 @@ const audioFX=(()=>{
     }catch(_){ac=null}
   }
   function setMuted(value){
-    muted=!!value;if(!muted)unlock();
+    muted=!!value;lastRoll=null;if(!muted)unlock();
     if(master&&ac)master.gain.setTargetAtTime(muted?0:.89,ac.currentTime,.007)
   }
   function voice(name,t,v,pitch,out,variant=0){
@@ -461,21 +473,31 @@ const audioFX=(()=>{
     jab:.93,elbow:.83,knee:.87,palm:.8,hook:.84,kick:.85,heavy:.86,slam:.79,finish:.79,
     whip:.84,staff:.769,chain:.746,throw:.66,step:.41,swing:.873,grab:.72,block:.665,
     floor:.417,skid:.423,bounce:.42,crash:.526,spinAir:.725,dash:.698,rise:.59,parry:.86,
-    drumL:.92,drumR:.93,drumHard:.91,breakHit:.89,
+    drumL:.78,drumR:.8,drumHard:.94,breakHit:.96,
     decisive:.88,shoulder:.77,quake:.68,quakeHit:.78
   };
-  function play(name,power=1){
+  function play(name,power=1,hitTime){
     if(muted||!ac||ac.state==='closed'||!Object.hasOwn(lengths,name))return;
-    const t=ac.currentTime,v=Math.min(1.45,Math.max(0,+power||0));
+    const now=ac.currentTime,v=Math.min(1.45,Math.max(0,+power||0));
     if(!v)return;
+    const roll=name.startsWith('drum');
+    let t=now;
+    // Preserve the spacing of contacts from the 120 Hz simulation when two
+    // punches are drawn on uneven frames. Never schedule an unconfirmed hit.
+    if(roll&&Number.isFinite(hitTime)){
+      const elapsed=lastRoll?hitTime-lastRoll.hitTime:0;
+      if(elapsed>0&&elapsed<.125&&now>=lastRoll.now&&now-lastRoll.now<.15){
+        t=Math.min(now+.020,Math.max(now,lastRoll.t+elapsed))
+      }
+      lastRoll={hitTime,now,t}
+    }else if(name==='breakHit')lastRoll=null;
     let group=voices.get(name);
     if(!group){group={last:-1,n:0,i:0};voices.set(name,group)}
     if(t-group.last>(name==='step'?.073:.042)){group.last=t;group.n=0}
     if(group.n>=(name==='step'?1:2))return;
     const extra=group.n++,stable=/^(start|clear|lose|tick|boss|finish)$/.test(name);
     const variant=stable?0:group.i++%3;
-    const roll=name.startsWith('drum');
-    const pitch=1+random()*(stable?.003:roll?.03:.068)-(extra?.127:0)+(roll?(variant-1)*.056:0);
+    const pitch=1+random()*(stable?.003:roll?.03:.068)-(extra?.127:0)+(roll?(variant-1)*.037:0);
     voice(name,t+extra*.012,v*(levels[name]||1)*(extra?.46:1),pitch,input,variant);
     if(band&&!extra&&/^(drumL|drumR|drumHard|breakHit|finish|heavy|slam|kick|palm|parry|boss|clear|lose|rise|jab|whip|hook|staff|knee|elbow|shoulder|quake|focus|decisive)$/.test(name)){
       const g=band.duck.gain,strong=/^(breakHit|finish|boss|rise|clear|lose|focus)$/.test(name),cinema=name==='decisive';
@@ -532,7 +554,7 @@ const audioFX=(()=>{
     if(b%4===3&&i>9&&!(i%2))put('pick',.25,[3,7,10][(i-10)/2]);
   }
   function music(on){
-    playing=!!on;
+    playing=!!on;lastRoll=null;
     if(playing){if(!ac)unlock();tick()}
     else if(band){band.gate.gain.setTargetAtTime(0,ac.currentTime,.015);band=null}
   }
@@ -882,10 +904,16 @@ var drawBody = (() => {
     return [[0,start],[.14,load],[.32,strike],[.455,follow],[.73,relax],[1,start===staffSet?staffSet:loaded]];
   }
   const motion={
+    // A short recoil stays in guard. Only an accented blow throws the head
+    // back or folds the torso right over the front knee.
+    checkHigh:[[0,brace],[.128,[-5,-38,-3,-13, -19,-22,-27,-3, 16,-22,24,-3, -8,-51,4,-65, 22,-53,24,-72]],
+      [.33,[-5,-36,6,1, -18,-22,-27,-3, 15,-23,25,-3, -9,-52,4,-63, 21,-53,23,-72]],[.6,brace],[1,loaded]],
+    checkLow:[[0,brace],[.134,[-7,-31,24,29, -20,-19,-28,-3, 16,-20,25,-3, -10,-46,4,-40, 23,-47,22,-58]],
+      [.34,[-5,-33,16,21, -18,-20,-27,-3, 16,-20,25,-3, -9,-52,6,-44, 20,-47,27,-62]],[.6,brace],[1,loaded]],
     snap:[[0,brace],[.117,[-5,-40,-12,-41, -19,-22,-26,-3, 14,-21,22,-4, -17,-54,-6,-73, 23,-46,30,-63]],
       [.36,[-9,-37,-21,-38, -22,-18,-29,-3, 11,-20,19,-5, -23,-50,-8,-67, 16,-49,24,-60]],[1,brace]],
-    buck:[[0,brace],[.135,[-7,-31,39,53, -20,-19,-28,-3, 16,-18,22,-3, -6,-56,2,-37, 31,-43,19,-32]],
-      [.38,[-8,-29,48,48, -22,-19,-30,-3, 18,-20,21,-4, -7,-55,8,-36, 29,-41,12,-40]],[1,loaded]],
+    buck:[[0,brace],[.135,[-14,-28,29,40, -23,-16,-29,-3, 13,-19,22,-3, -12,-53,-6,-37, 20,-44,12,-34]],
+      [.38,[-15,-26,35,42, -24,-16,-31,-3, 13,-17,21,-4, -14,-49,1,-36, 21,-43,11,-36]],[1,loaded]],
     breaker:[[0,stepIn],[.128,[-12,-28,-10,9, -28,-17,-35,-3, 17,-24,28,-4, -33,-47,-23,-36, 7,-38,21,-52]],
       [.204,[-4,-29,13,16, -22,-16,-34,-4, 20,-23,31,-3, -3,-45,9,-52, -20,-51,-6,-38]],
       [.329,[12,-32,39,20, -12,-21,-33,-3, 35,-27,35,-3, 8,-53,-6,-39, 51,-59,71,-64]],
@@ -1182,20 +1210,20 @@ var drawBody = (() => {
   // derived from the target that the combat simulation has actually struck.
   function rapidPose(f){
     const a=f.act;
-    if(!a.count)return curve([[0,brace],[1,stepIn]],1-a.next/.042);
+    if(!a.count)return curve([[0,brace],[1,stepIn]],1-a.next/a.start);
     const u=clamp(a.since/a.interval),side=a.side;
-    const reach=1-smooth((u-.17)/.57);
-    const lead=smooth((u-.64)/.42);
+    const hard=a.count%4===0,reach=1-smooth((u-(hard?.21:.13))/.55);
+    const lead=smooth((u-.59)/.46);
     const low=a.height<61;
-    const thrust=reach+lead,turn=side*(reach-lead);
-    const hip=2+4.8*thrust+.8*turn,base=-33+(low?3:-3)*reach;
-    const pose=[hip,base,15+13*thrust+turn*3,13+6*thrust, -12+2*turn,-18,-29,-3.3,
-       21+2*thrust,-23,28,-3.3];
+    const thrust=reach+lead,turn=side*(reach-lead),drive=(hard?1:side<0?.55:.18)*reach;
+    const hip=1+4.3*thrust+2.7*drive+.85*turn-(low?1.6*reach:0),base=-34+(low?3.8:-2)*reach;
+    const pose=[hip,base,13+13*thrust+turn*4+8*drive,12+5*thrust+4*drive-(low?8*reach:0), -14+3*turn,-19,-30,-3.3,
+       21+3*thrust,-22,28,-3.3];
     const sx=hip+29*sin(pose[2]*deg),sy=base-29*cos(pose[2]*deg);
     for(const arm of [-1,1]){
       const active=arm===side,r=active?reach:lead;
-      const tx=active?a.hand/f.size:52,ty=active?-a.height/f.size:low?-63:-47;
-      const wristX=mix(sx+5+arm*7,tx,r),wristY=mix(sy+6-arm*4,ty,r);
+      const tx=active?a.hand/f.size:49,ty=active?-a.height/f.size:low?-51:-59;
+      const wristX=mix(sx+6+arm*6,tx,r),wristY=mix(sy+2-arm*9,ty,r);
       pose.push(mix(sx-14+arm*4,(sx+wristX)*.5,r),mix(sy+15+arm*3,(sy+wristY)*.5+2,r),wristX,wristY)
     }
     return pose
@@ -1215,7 +1243,7 @@ var drawBody = (() => {
   const swings=new Set(['rush','breaker','shoulder','airgrab','quake','orbit','rupture','jab','cross','upper','kick','fly','dive','pivot','spin','sweep','staff','staffUp','chain','toss','throw','counter',
     'elbow','knee','palm','hammer','cartwheel','kip','slide','butterfly','staffVault','clinch','fling','roll']);
   const grounded=new Set(['quake','shoulder','rupture','fall','skid','trip','crumple','cartwheel','roll','kip','slide']);
-  const reactions=new Set(['snap','buck','reel','fold','block','hurt','fall','skid','trip','crumple']);
+  const reactions=new Set(['checkHigh','checkLow','snap','buck','reel','fold','block','hurt','fall','skid','trip','crumple']);
   const smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
   function mirror(a,next){
     const b=a.slice();
@@ -1514,7 +1542,7 @@ let auto=false,demoStart=0,aiStep=0,go=0,bestRun=readStore('high'),bestInfinity=
 const locs=['高架站台','转角楼梯','空中连廊','旧货仓库','屋顶露台'];
 function readStore(k){try{return film?0:Number(localStorage.getItem('break100.v1.'+k))||0}catch{return 0}}
 function storeNum(k,val){try{if(!film&&!auto)localStorage.setItem('break100.v1.'+k,String(val))}catch{}}
-function sound(s,p=1){if(state!=='title'&&!mute)audioFX.play(s,p)}
+function sound(s,p=1){if(state!=='title'&&!mute)audioFX.play(s,p,duration)}
 function note(v,d=1.05){mini=v;miniTime=d}
 function nearest(x,list,test=()=>true){
  let b=null,dist=Infinity;
@@ -1621,7 +1649,9 @@ function directFoes(dt){
  if(boss)duelTime+=dt;
  const close=boss?clamp(1.29-abs(boss.x-hero.x)/678,.32,1.06):0;
  const zoom=boss?close:mode==='practice'?.79:go?.76:.535+(hero.act?.captured?.14:0);
- lens=lerp(lens,zoom,1-decay(5.7,dt));
+ // Push in gently across a landed flurry, then release on the final strike.
+ const pressure=hero.act?.key==='rush'?.17*ease(hero.act.count/rushGaps.length):0;
+ lens=lerp(lens,zoom+pressure,1-decay(5.7,dt));
  const lead=chosen?clamp((chosen.x-hero.x)*.28,-92,92):0;
  let x=(boss?(hero.x+boss.x)*.5:hero.x+lead)-cam;
  frameX=lerp(frameX,clamp(x,145,1455),1-decay(8.6,dt));
@@ -1664,7 +1694,7 @@ function nextWave(dt){
  }
 }
 const moves={
- rush:[1.6,.048,82,1,60,0,'drumL','暴雨连拳'],
+ rush:[1.6,.032,82,1,60,0,'drumL','暴雨连拳'],
  breaker:[.354,.116,91,5,1120,286,'breakHit','崩山拳'],
  shoulder:[.337,.105,62,3,1104,174,'shoulder','铁山靠'],
  quake:[.439,.157,38,2,533,397,'quake','震地波'],
@@ -1720,7 +1750,7 @@ function markKey(k){
  let l=target?(target.x-f.x)*f.dir:0;
  if(key==='rush'){
     // The first arm starts cocked. Every later beat needs a fresh contact.
-    Object.assign(a,{count:0,wait:0,since:1,next:.042,interval:.106,side:1,height:64,hand:55});
+    Object.assign(a,{count:0,wait:0,since:1,next:a.start,interval:.075,side:1,height:64,hand:55});
     f.keep=0;f.history='';f.last='rush';f.rushCD=.85;f.vx=0;miniTime=0;
     sound('pass',.4);return
  }
@@ -1892,15 +1922,18 @@ function autoSpecial(f){
    f.vy=-clamp(13*lift,514,1060)
  }else attack(f,['rupture','upper','elbow','shoulder','kick','cross','pivot','jab','kick'][f.spec],e,true)
 }
-// Seconds of active movement. The brief impact stops add to these intervals.
-const rushGaps=[.100,.084,.076,.101,.076,.068,.061,.082,.060,.052,.050,.078];
-const rushHeights=[67,53,73,49,58,77,51,68,75,55,70,48];
+// Four groups of four. Each entry counts active ticks between contacts at
+// 120 Hz. Impact holds add one tick per punch and two on the accents.
+const rushGaps=[8,7,6,8,7,6,6,7,6,5,5,6,5,5,5,9].map(n=>n/120);
+const rushPower=[.84,1.04,.74,1.25];
+const rushHeights=[66,73,65,77,57,49,54,46,63,69,66,52,57,67,75,55];
 function rushEnemy(f,focus){
  const eligible=e=>!e.dead&&!e.caught&&!e.dropIn&&abs(e.y-f.y)<59&&abs(e.x-f.x)<284;
  return foes.find(e=>e.id===focus&&eligible(e))||nearest(f.x,foes,eligible)
 }
 function stopRush(f,a,e,finish){
- f.act=null;f.vx=0;f.rushCD=.74;f.demoHold=0;
+ // Extra recovery applies only to the last group, never to a short burst.
+ f.act=null;f.vx=0;f.rushCD=.74+.025*max(0,a.count-12);f.demoHold=0;
  if(finish&&e&&abs(e.x-f.x)<171){
     f.dir=sign(e.x-f.x)||f.dir;
     attack(f,'breaker',e);
@@ -1912,7 +1945,7 @@ function stepRush(f,a,dt){
  const e=rushEnemy(f,a.aim),held=keys.has('j');
  const nextMove=buffer.some(b=>b.k!=='j'&&b.k!=='dash');
  if(nextMove&&a.since>.03){stopRush(f,a,null,false);return}
- if((!held||a.count>=12)&&a.since>=.047&&a.count){
+ if((!held||a.count>=rushGaps.length)&&a.since>=.047&&a.count){
     stopRush(f,a,e,true);return
  }
  if(!e||a.age>2.12||a.wait>.31||f.air&&f.vy>165){
@@ -1933,7 +1966,7 @@ function stepRush(f,a,dt){
  f.vx=d*clamp(offset/max(.018,a.next),-380,gap>91?1130:463);
  a.traveling=gap>110;
  if(gap>79){a.wait+=dt;a.next=max(.019,a.next);return}
- if(a.next>1e-6||a.count>=12)return;
+ if(a.next>1e-6||a.count>=rushGaps.length)return;
  a.wait=0;a.side=a.count%2?-1:1;a.since=0;
  a.height=clamp(rushHeights[a.count]+(f.y-e.y)*.81,35,88);
  a.hand=clamp(gap-4,37,68);a.interval=a.next=rushGaps[a.count];a.count++;
@@ -2225,7 +2258,7 @@ function collide(target,a,dir,x,y){
  f.reaction=['jab','elbow','knee','sweep','dive','staff','counter','hammer','slide'].includes(k)?'fold':'reel';
  f.impactKey=k;
  if(rapid&&!ko){
-    f.stun=f.stagger=.169;f.reaction=a.height>=61?'snap':'buck';
+    f.stun=f.stagger=.169;f.reaction=a.height>=61?(anchorBeat?'snap':'checkHigh'):(anchorBeat?'buck':'checkLow');
     force=anchorBeat?78:44;launch=0;f.vy=0;
  }
  if(f.boss&&!ko&&k==='breaker')f.exchanges=4;
@@ -2246,7 +2279,7 @@ function collide(target,a,dir,x,y){
    f.slam=true;f.y=min(f.y,hero.y-21);launch=-601;f.stun=f.stagger=.324;
  }
  if(k==='butterfly'&&!a.second&&!ko){force=122;launch=181;f.stun=f.stagger=.315}
- f.blink=rapid?.02:.041;
+ f.blink=rapid?(anchorBeat?.029:0):.041;
  if(ko&&!taking){
    if(f.boss){force=min(973,force*1.16);if(launch>0)launch=max(355,launch)}
    else if(!heavy){force*=.8;launch*=.83}
@@ -2262,7 +2295,7 @@ function collide(target,a,dir,x,y){
    if(k==='butterfly'&&!a.second){hero.vx=dir*86;hero.vy=-132}
    if(k==='hammer'){hero.vy=591;hero.vx*=.44}
  }
- const power=taking?.78:ko&&f.boss?1.5:rapid?(anchorBeat?1.06:.87+.012*a.count):heavy?1.16:ko?.98:.73;
+ const power=taking?.78:ko&&f.boss?1.5:rapid?rushPower[(a.count-1)%4]:heavy?1.16:ko?.98:.73;
  if(a.hits.size===1||a.domino||a.projectile)sound(a.projectile?'staff':a.domino?'bounce':a.second&&k==='butterfly'?'heavy':a.sound,power);
  if(ko&&f.boss)sound('finish',.90);
  if(!taking&&ko&&score===sector*20+20&&mode!=='practice'){
@@ -2270,12 +2303,12 @@ function collide(target,a,dir,x,y){
  }
  const stop=({'rush':anchorBeat?.012:.006,'breaker':.073,'jab':.022,'cross':.027,'elbow':.043,'palm':.067,'knee':.037,'hammer':.078,'slide':.023,'kip':.054,'clinch':.052,'butterfly':a.second?.052:.022,'staffVault':.067,'staff':.032,'spin':.057,'counter':.063,'shoulder':.069,'quake':.027,'airgrab':.086,'orbit':.058})[k];
  freeze=max(freeze,a.domino?.009:a.blitz?.017:ko&&f.boss?.105:(stop||(heavy?.045:ko?.026:.021)));
- const impact=(ko&&f.boss?1.54:k==='breaker'?1.32:rapid?(anchorBeat?.57:.24):k==='hammer'||k==='palm'||k==='staffVault'?1.24:heavy?1:.49);
+ const impact=(ko&&f.boss?1.54:k==='breaker'?1.32:rapid?(anchorBeat?.73:.19):k==='hammer'||k==='palm'||k==='staffVault'?1.24:heavy?1:.49);
  hero.kickCam=dir*impact*8;hero.liftCam=(launch<0?1:launch>400?-1:.21)*impact*6;
  if(impact>=1.2)flash=max(flash,.063);
  if(!taking&&ko&&heavy&&hero.inv<.064)hero.inv=.064;
- shock=max(shock,power*(heavy?5.4:rapid?1.45:2.05));mag=max(mag,ko&&f.boss?.052:heavy?.031:.008);anchor=x-cam;
- rays(x,y,dir,heavy||ko&&f.boss,taking?blue:orange,rapid?a.side:0);
+ shock=max(shock,power*(heavy?5.4:rapid?(anchorBeat?2.1:.94):2.05));mag=max(mag,ko&&f.boss?.052:heavy?.031:.008);anchor=x-cam;
+ rays(x,y,dir,heavy||ko&&f.boss,taking?blue:orange,rapid?a.side*(anchorBeat?2:1):0);
  if(!taking&&a.blitz&&(k==='rupture'||ko&&f.boss)){
     focusPoint={x,y,dir,id:f.id};focusTime=.665;freeze=.076;
     slow=finishing=0;shock=7.1;flash=.054;anchor=x-cam;hero.inv=max(.51,hero.inv);
@@ -2547,8 +2580,9 @@ function wind(x,y,dir,n){
 }
 function rays(x,y,d,big,color,drum=0){
  if(drum){
-   fx.push({kind:'jabFlash',x,y,d,drum,color,ttl:.061,max:.061});
-   for(let i=0;i<3;i++)mote('line',x,y,d*varied(186,446),varied(-317,317),.084,i?black:orange,1.35);
+   const hard=abs(drum)>1,ttl=hard?.065:.042;
+   fx.push({kind:'jabFlash',x,y,d,drum:sign(drum),hard,color,ttl,max:ttl});
+   for(let i=0;i<3;i++)mote('line',x,y,d*varied(186,hard?590:407),varied(-317,317),hard?.089:.056,i?black:orange,hard?1.65:1.22);
    return
  }
  fx.push({kind:'burst',x,y,d,big,color,ttl:big?.1:.075,max:big?.1:.075});
@@ -2706,6 +2740,11 @@ function fightArt(){
    if(p.kind==='wood'&&p.y<Y){tr(p.x,p.y,1,1,z*8);rect(-p.size/2,-2,p.size,3.5,black);c.restore()}
    if(p.kind==='jabFlash'){
      tr(p.x,p.y,p.d,p.drum,.12*p.drum);
+     if(p.hard){
+       c.scale(1.26,1.26);
+       c.beginPath();c.arc(-3,0,9+z*20,-1.16,1.16);
+       c.strokeStyle='#fff';c.lineWidth=3.1*(1-z);c.stroke()
+     }
      const reach=18+14*z;
      for(let i=0;i<5;i++){
         tr(0,0,1,1,(i-2)*.65);
@@ -2870,7 +2909,7 @@ function cinema(){
  digits(pad(score,3),end-78,64,46,light,'right');textAt('/ 100',end-65,65,23,muted,'left');
  rect(0,124,W*score/100,4,orange);
  if(!film&&!coarse){toggle('sound',1355,65);toggle('full',1422,65);toggle('close',1490,65)}
- const label=hero.act?.key==='rush'?'暴雨连拳 ×'+hero.act.count:hero.spec?'疾风连打':comboTime>0?lastName:weaponName(hero.weapon);
+ const label=hero.act?.key==='rush'?(hero.act.count?'暴雨连拳 ×'+hero.act.count:'暴雨连拳'):hero.spec?'疾风连打':comboTime>0?lastName:weaponName(hero.weapon);
  if(streak){
    digits(streak,70,798,62,orange,'left',.1);
    textAt('连击',70+(streak>=100?115:streak>=10?87:54),806,23,light,'left',750)
@@ -3287,7 +3326,7 @@ if(coarse){
  for(const b of ui('replayControls').children)b.onclick=()=>action(b.dataset.go);
  ui('guide').querySelector('button').onclick=()=>action('close');
  const rows=[
-  ['长按拳','暴雨连拳，最多 12 拳。连打中松手接崩山拳'],['首领格挡','近身按投摔破防，出现红色叹号时点闪避反击'],
+  ['长按拳','暴雨连拳，最多 '+rushGaps.length+' 拳。连打中松手接崩山拳'],['首领格挡','近身按投摔破防，出现红色叹号时点闪避反击'],
   ['技','铁山靠，快速贴近下一人'],['↓ + 技','震地波，震开两侧敌人'],['跳 → 技','空翻抱摔，空中抓住近敌'],['移动 + 投摔','空手回旋抛摔'],['必杀','蓄满后九连打，最后一击慢放'],
   ['长按拳或腿','击倒后自动转身接近下一人'],['拳 拳 腿','两拳接回旋踢'],['拳 拳 拳 腿 腿','升龙、追空踢、下劈'],['拳 腿 / 腿 拳','冲膝 / 转身肘击'],['腿 腿 腿','侧踢、侧手翻踢、腾空连环腿'],
   ['移动 + 拳 / 腿','踏步双掌 / 飞身踢'],['↓ + 拳 / 腿','挑空 / 扫堂腿'],['方向滑到 ↓ + 腿','滑铲，松开方向再按腿反踢'],['跳 → 拳 / 腿','重砸 / 飞踢，桌前跳可翻越'],
