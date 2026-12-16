@@ -21,8 +21,7 @@ body.mobile{--red:#f03818;--ink:#171a1e;--edge:max(12px,env(safe-area-inset-left
 .mobile #guide.open{position:fixed;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;background:#f8f9f7;padding:max(10px,var(--roof)) var(--edge) var(--floor)}
 #guide header{display:flex;align-items:center;justify-content:space-between;width:min(100%,850px);border-bottom:2px solid var(--ink);padding:0 2px 9px;font-size:22px;font-weight:900}
 #guide button{min-width:94px;height:44px}
-#guide section{touch-action:pan-y;overflow:auto;overscroll-behavior:contain;width:min(100%,850px);padding-bottom:8px;min-height:0}
-#guide section *{touch-action:pan-y}
+#guide section{overflow-y:auto;overscroll-behavior:contain;width:min(100%,850px);padding-bottom:8px;min-height:0}
 #guide section div{display:grid;align-items:center;grid-template-columns:36% auto;line-height:1.4;font-size:clamp(13px,3.7vw,16px);font-weight:600;border-bottom:1px solid #cdd2d4;padding:12px 5px}
 #guide b{color:#ce3017}
 .mobile[data-mode="play"]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:100%;align-items:stretch;padding-top:var(--roof);background:var(--ink)}
@@ -2973,6 +2972,39 @@ window.addEventListener('pointerup',release);window.addEventListener('pointercan
 window.addEventListener('lostpointercapture',release);
 window.addEventListener('contextmenu',e=>e.preventDefault());
 const ui=id=>document.getElementById(id);
+// Keep guide dragging local. Native panning can be lost after a viewport rotation.
+let stopGuide=()=>{};
+function bindGuideScroll(list){
+ let finger=null,lastY=0,lastT=0,velocity=0,inertia=0;
+ stopGuide=()=>{finger=null;velocity=0;cancelAnimationFrame(inertia);inertia=0};
+ function drift(t){
+   const dt=clamp(t-lastT,1,36);lastT=t;
+   const from=list.scrollTop;list.scrollTop+=velocity*dt;
+   velocity*=Math.exp(-dt/128);
+   if(state==='manual'&&abs(velocity)>.04&&list.scrollTop!==from)inertia=requestAnimationFrame(drift)
+ }
+ list.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'||finger!==null||e.button!==0)return;
+   stopGuide();finger=e.pointerId;lastY=e.clientY;lastT=e.timeStamp;
+   list.setPointerCapture(finger)
+ });
+ list.addEventListener('pointermove',e=>{
+   if(e.pointerId!==finger)return;
+   const dy=lastY-e.clientY,dt=max(5,e.timeStamp-lastT);
+   list.scrollTop+=dy;
+   velocity=clamp(velocity*.35+.65*dy/dt,-1.7,1.7);
+   lastY=e.clientY;lastT=e.timeStamp
+ });
+ list.addEventListener('pointerup',e=>{
+   if(e.pointerId!==finger)return;
+   finger=null;
+   if(e.timeStamp-lastT<66&&abs(velocity)>.09){lastT=performance.now();inertia=requestAnimationFrame(drift)}
+ });
+ for(const evt of ['lostpointercapture','pointercancel'])list.addEventListener(evt,e=>{
+   if(e.pointerId===finger)stopGuide()
+ });
+ list.addEventListener('wheel',stopGuide,{passive:true})
+}
 if(coarse){
  document.body.classList.add('mobile');
  for(const [k,s,css=''] of [
@@ -3005,6 +3037,7 @@ if(coarse){
   ['倒地时按腿','鲤鱼打挺，翻身反踢'],['练习场','暂停后可切换练习道具']
  ];
  ui('guide').querySelector('section').innerHTML=rows.map(([k,v])=>'<div><b>'+k+'</b><span>'+v+'</span></div>').join('');
+ bindGuideScroll(ui('guide').querySelector('section'))
 }
 function blurGame(){if(film)return;clearInput();if(state==='play')newState('pause')}
 let lastPhoneView='',lastGauge='';
@@ -3037,6 +3070,8 @@ function mobileUI(){
  lastPhoneView=view;lastGauge='';
  const menu=ui('menu'),guide=ui('guide');
  const zone=state==='manual'?'help':state==='title'?'home':state==='play'||state==='down'?auto?'watch':'play':'panel';
+ const wasHelp=document.body.dataset.mode==='help';
+ if(wasHelp)stopGuide();
  document.body.dataset.mode=zone;
  guide.classList.toggle('open',zone==='help');
  menu.replaceChildren();
@@ -3045,7 +3080,7 @@ function mobileUI(){
     b.onclick=()=>action(k);b.className=cls;menu.append(b)
  };
  const label=(tag,txt,cl='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cl;menu.append(n)};
- if(zone==='help')guide.querySelector('section').scrollTop=0;
+ if(zone==='help'){if(!wasHelp)guide.querySelector('section').scrollTop=0}
  else if(zone==='home'){
     const n=readStore('room'),saved=n>0&&n<5;
     if(saved)button('resume','继续第 '+(n+1)+' 段','hot');
