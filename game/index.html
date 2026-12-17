@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080a16">
 <meta name="google-adsense-account" content="ca-pub-7909903739221727">
-<meta name="description" content="MAI ARCADE 游戏大厅，28 款在线小游戏，支持键盘和触屏操作。进入轻挑战，体验 20 款六关小游戏，或重温赛车、格斗、消除等经典街机。">
+<meta name="description" content="MAI ARCADE 游戏大厅，29 款在线小游戏，支持键盘和触屏操作。进入烬月之刃挑战地下城，体验 20 款轻挑战，或重温赛车、格斗、消除等经典街机。">
 <link rel="stylesheet" href="/privacy-controls.css">
 <script defer src="/services.js"></script>
 <title>游戏大厅 · MAI ARCADE</title>
@@ -122,6 +122,18 @@ a{border-radius:12px}
 .fight100 .pic{left:35%}
 .fight100 .pic:after{background:linear-gradient(98deg,#191a31 5%,#191a31da 15%,transparent 36%)}
 }
+.night.cinder{--accent:#ffca7a;--dark:#231022;background:#180e29}
+.cinder b:before{content:"地下城"}
+.cinder .pic{inset:0}
+.cinder img{display:block;width:100%;height:100%;object-fit:cover;object-position:73% top;transform-origin:73% 18%}
+.cinder .pic:after{background:linear-gradient(96deg,#140d29ab,#140d2955 28%,transparent 52%)}
+.cinder p{color:#ffe7dc}
+@media(orientation:landscape) and (max-height:530px){
+.night.cinder{min-height:clamp(115px,14.5vw,33svh)}
+.cinder .pic{left:clamp(0px,100% - 560px,20%)}
+.cinder .pic:after{background:linear-gradient(90deg,#180e29,transparent 34%)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.cinder img{transition:transform .48s}.cinder:hover img{transform:scale(1.04)}}
 .lobby-ad{width:100%;margin:48px auto 0;text-align:center;font-size:12px;color:#b7bfdb}
 .lobby-ad:has(ins[data-ad-status="unfilled"]){display:none}
 footer.site-privacy a{background:none;box-shadow:none;transform:none;border-radius:0}
@@ -140,13 +152,17 @@ footer.site-privacy a:after{display:none}
 <div class="devices"><svg viewBox="0 0 28 20"><rect x="1" y="2" width="26" height="16" rx="3"/><path d="M5 6h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M5 10h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M9 14h10"/></svg>键盘<svg viewBox="0 0 15 21"><rect x="1" y="1" width="13" height="19" rx="2.5"/><path d="M6 17h3"/></svg>触屏</div>
 </header>
 <nav class="categories" aria-label="游戏分类">
-  <button type="button" data-view="all" aria-pressed="true">全部<span>28</span></button>
+  <button type="button" data-view="all" aria-pressed="true">全部<span>29</span></button>
   <button type="button" data-view="mini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10M19 0q.5 4 5 5-4.5 1-5 5-.5-4-5-5 4.5-1 5-5"/></svg>轻挑战<span>20</span></button>
-  <button type="button" data-view="arcade" aria-pressed="false">经典街机<span>8</span></button>
+  <button type="button" data-view="arcade" aria-pressed="false">经典街机<span>9</span></button>
   <span class="journey" hidden></span>
   <button type="button" class="shuffle" aria-label="随机玩一款" title="随机玩一款"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.65"/><circle cx="16" cy="8" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="8" cy="16" r="1.65"/><circle cx="16" cy="16" r="1.65"/></svg><span>随机玩一款</span></button>
 </nav>
 <section aria-label="选择游戏">
+<a class="night cinder" href="./cinder-moon/index.html" aria-label="烬月之刃，地下城闯关，四种职业，双重觉醒。开始游戏">
+  <div class="pic"><img src="./cinder-moon/cover.webp" width="1672" height="941" fetchpriority="high" alt=""></div>
+  <div class="entry"><div><b>CINDER MOON</b><h2>烬月之刃</h2><p>四职业闯关 · 双重觉醒</p></div><span class="play">开始游戏</span></div>
+</a>
 <a class="night fight100" href="./fight-100/" aria-label="我要打一百个，火柴人百人闯关与无限连战。翻桌飞踢、转身反击、过肩摔。支持键盘和触屏。开始游戏">
 <div class="pic">
 <svg aria-hidden="true" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
