@@ -1506,6 +1506,24 @@ svg.gr-crystal,svg.gr-coin{width:1.42em;height:1.42em;stroke:#b8faff;stroke-widt
 @media (max-width:580px) and (orientation:portrait){.round-order span{flex-direction:column}.round-order{gap:1.55vw;margin-top:1.23em}}
 @media (max-height:520px) and (orientation:landscape){.round-order{margin:.48em 0 0;font-size:clamp(10px,2.72vh,15px)}}
 
+/* 有存档时保留原来主按钮的位置，窄屏也能直接选新冒险。 */
+.has-run .links{gap:0;justify-content:space-between}
+.has-run .links svg{display:none}
+.has-run .links button{padding:0 .15em}
+#runHint{font-size:clamp(12px,1.6vmin,17px);line-height:1.5;color:#fff0ce;text-shadow:0 1px 4px #080312,0 0 9px #080312;margin-top:.5em}
+.has-run .links{margin-top:0}
+.save-list{display:grid;gap:.7em}
+.save-list button{padding:.75em 1em;border:1px solid #cfa65b88;background:#130f21a8;border-radius:6px;text-align:left;justify-content:space-between;color:var(--gold)}
+.save-list b,.save-list small{display:block}
+.save-list small{margin-top:.35em;font-size:.89em;color:#e4dcf5}
+.save-list svg{flex:none}
+.save-list button:focus-visible{background:#49354c}
+.save-state{color:#96e4cb;font-size:.9em;line-height:1.5}
+.save-state.warn{color:#ffbd96}
+@media(orientation:landscape) and (max-height:540px){
+ .homebuttons.has-run{margin-top:5%;width:68%}
+ #runHint{font-size:clamp(11px,3.2vh,14px);margin-top:.2em}
+}
 </style>
 </head>
 <body>
@@ -1548,7 +1566,10 @@ svg.gr-crystal,svg.gr-coin{width:1.42em;height:1.42em;stroke:#b8faff;stroke-widt
       <div class="subline">CINDER MOON</div>
       <div class="homebuttons">
         <button class="gold" id="start"><svg><use href="#i-swords"/></svg>开始冒险<svg class="chev"><use href="#i-chevron"/></svg></button>
+        <p id="runHint" hidden></p>
         <div class="links">
+          <button id="newAdventure" hidden>新冒险</button>
+          <i id="runDivider" hidden></i>
           <button id="practice"><svg><use href="#i-dummy"/></svg>训练场</button>
           <i></i>
           <button id="guide"><svg><use href="#i-book"/></svg>操作指南</button>
@@ -4581,11 +4602,11 @@ const Gear = (() => {
     e.set=validSet(item.set)?item.set:(e.slot+e.rank+e.roll+e.affix)%4;
     return e;
   }
-  function reset(jobIndex) {
+  function reset(jobIndex,looted=false) {
     stopPreview();
     job=int(jobIndex,0,3);
     key='cinderMoon.gear.v1.'+job;
-    first=true;
+    first=!looted;
     status='';
     local=true;
     state=fresh();
@@ -5270,7 +5291,8 @@ const Gear = (() => {
     preview(q('#gear-preview'));
     q('[data-act=back]').focus({preventScroll:true});
   }
-  return {reset,drop,collect,apply,open,summary,stats,begin,look,card,describe,onHit,tick,incoming,crit,activeSets,get coins(){return state.gold}};
+  return {reset,drop,collect,apply,open,summary,stats,begin,look,card,describe,onHit,tick,incoming,crit,activeSets,
+    get coins(){return state.gold},get looted(){return !first},get local(){return local}};
 })();
 
 
@@ -5281,7 +5303,6 @@ const Drops = (() => {
   const loose = [], feed = [];
   const limit = (v, a, b) => Math.min(b, Math.max(a, v));
   const quiet = () => typeof reduceMotion !== 'undefined' && reduceMotion;
-  const started = new WeakSet();
   const gravity=1600;
   let serial = 0;
 
@@ -5292,13 +5313,13 @@ const Drops = (() => {
   function spawn(e) {
     if (g.practice) return;
     const width=g.battle?.width??1600,depth=g.battle?.depth??163;
+    const started=Gear.looted;
     let loot = Gear.drop(g.stage, e.info.elite, e.kind === 3, g.abyss);
     // 首杀保底与 Gear.reset 一样按本次冒险计算，不随清波、换房或重试刷新。
-    if(started.has(g)&&e.vanguard&&!e.info.elite&&!e.guard&&e.kind!==3){
+    if(started&&e.vanguard&&!e.info.elite&&!e.guard&&e.kind!==3){
       loot=loot.filter(it=>it.kind==='ore'||it.kind==='gear'?Math.random()<.4:true);
       for(const it of loot)if(it.kind==='gold')it.count=Math.max(1,Math.round(it.count*.4));
     }
-    started.add(g);
     if(g.abyss)for(const it of loot)if(it.kind==='ore')it.count*=2;
     // Fan out towards the arena, including when the enemy died against a wall.
     const spacing = Math.min(104, (width-220) / Math.max(1, loot.length - 1));
@@ -5317,6 +5338,7 @@ const Drops = (() => {
 
   function take(item,defer=false) {
     const message = Gear.collect(item,defer);
+    g.savePending=true;
     if(item.kind==='gear')Gear.apply(g.p);
     if (message) {
       const k=item.kind==='gear'?-1:feed.findIndex(row=>row.item.kind===item.kind&&row.age<1.6);
@@ -5572,7 +5594,7 @@ const Drops = (() => {
     render(c, project, W, H);
     c.restore();
   }
-  return {reset, spawn, tick, draw, collectAll, icon};
+  return {reset, spawn, tick, draw, collectAll, icon, get pending(){return loose.map(row=>row.item)}};
 })();
 
 
@@ -6583,10 +6605,17 @@ const Routes = (() => {
   let owned = {}, version = 0;
   let hits, chargeHits, thunder, retaliation, shield, heartTimer, healLeft, regeneration, energyTimer, flash;
 
-  function reset() {
+  function reset(ids=[]) {
     picked.length = 0;
     owned = {};
     version++;
+    // 按获得顺序重算共鸣，存档不带效果数值或 HTML。
+    camps.forEach((camp,n)=>{
+      const i=camp.findIndex(row=>ids.includes(row[0]));
+      if(i===-1)return;
+      const r=choice(camp[i],i);
+      r.stage=n*2;picked.push(r);owned[r.id]=r;
+    });
   }
 
   function begin() {
@@ -6746,7 +6775,7 @@ const Routes = (() => {
       }
     }
   }
-  return {reset,begin,offer,onHit,tick,damage,incoming,spawn,summary};
+  return {reset,begin,offer,onHit,tick,damage,incoming,spawn,summary,ids:()=>picked.map(r=>r.id)};
 })();
 
 
@@ -6836,6 +6865,7 @@ const March=(()=>{
     const b=g.battle,p=g.p;
     const current=b.rounds[i],vanguard=i<b.rounds.length-1;
     b.index=i;b.phase='fight';b.time=0;b.auto=false;b.captain=null;
+    g.savePending=true;
     g.enemies.length=0;g.shots.length=0;g.focus=null;g.clearing=false;
     if(i>0){g.events.length=0;g.pulse=null}
     Campaign.reset();
@@ -6881,6 +6911,7 @@ const March=(()=>{
     const b=g.battle;
     if(!b||b.phase!=='fight')return false;
     b.completed=b.index+1;b.time=0;g.shots.length=0;
+    g.savePending=true;
     if(b.completed===b.rounds.length){b.phase='cleared';return true}
     b.phase='advance';b.auto=false;g.queue=[];g.focus=null;
     Duel.cancel();Mastery.reset();
@@ -6988,13 +7019,14 @@ const Rooms=(()=>{
     offer.receipt=Gear.collect(prize.item);
     Gear.apply(g.p);
     if(offer.kind==='boss')g.p.hp=g.p.maxHp;
+    Adventure.save();
     return prize
   }
   function open(){
     const r=g.road;
     if(!g.clearing||g.ended||!r.done.includes(g.wave)||r.ready||r.offer?.selected===-1)return false;
     r.offer=null;r.ready=true;r.openedAt=g.time;r.walk=0;r.armed=false;
-    g.say=0;g.p.autoTime=0;play('open');
+    g.say=0;g.p.autoTime=0;play('open');Adventure.save();
     return true
   }
   function enter(next){
@@ -7009,6 +7041,7 @@ const Rooms=(()=>{
       ghosts:[],events:[],pulse:null,black:reduceMotion?.22:.75,cast:null,cut:null,hitStop:0,shake:0,finishing:false});
     Drops.reset();Mastery.reset();Duel.begin();
     spawnWave(false);
+    Adventure.save();
     return true
   }
   function walk(dt){
@@ -7246,8 +7279,8 @@ function say(text,time=1.25){
   g.say=time;
 }
 function body(x,z,hp){return {x,z,y:0,hp,maxHp:hp,vx:0,vy:0,dir:1,frame:0,inv:0,stun:0,freeze:0,flash:0,run:0}}
-function newRun(job,practice,stage=0,abyss=false,build=practice?Growth.training(job):Growth.read(job)){
-  Gear.reset(job);
+function newRun(job,practice,stage=0,abyss=false,build=practice?Growth.training(job):Growth.read(job),slot=null){
+  Gear.reset(job,slot?.looted);
   const type=Growth.type(build),p={...body(486,20,type.hp),lock:0,energy:practice?200:0,
     cd:Array(14).fill(0),chain:0,chainTTL:0,rate:1,dmg:1,gain:1,autoTime:0,action:'',motion:null};
   g={p,job,type,practice,build,stage:0,wave:0,enemies:[],effects:[],labels:[],ghosts:[],shots:[],events:[],
@@ -7256,7 +7289,7 @@ function newRun(job,practice,stage=0,abyss=false,build=practice?Growth.training(
      damage:0,used:Array(11).fill(0),reward:[],revive:false};
   Object.assign(p,{baseHP:type.hp,baseDmg:1,armor:0});
   Object.assign(g,{stage,abyss:!!abyss&&!practice,shatters:0,perfects:0});
-  Duel.pick(0);Routes.reset();beginStage()
+  Duel.pick(0);Routes.reset(slot?.relics);beginStage(slot)
 }
 // 装备和等级加成只在一个地方重新计算，绝不把上次的百分比再乘一次。
 function applyBuild(build=g.build){
@@ -7278,7 +7311,7 @@ function grantXP(e){
   fx('star',g.p.x,g.p.z,130,'#fffac4',66,.47);
   play('level')
 }
-function beginStage(){
+function beginStage(slot=null){
   const p=g.p;
   Object.assign(p,{x:486,z:20,y:0,vx:0,vy:0,inv:1.2,stun:0,run:0,lock:0,motion:null,frame:0,dir:1,action:'',chainTTL:0});
   p.cd.fill(0);
@@ -7288,7 +7321,11 @@ function beginStage(){
   p.hp=p.maxHp;g.roomScore=g.score;g.roomKills=g.kills;
   g.roomBreaks=g.shatters;g.roomPerfects=g.perfects;
   Mastery.reset();Duel.begin();Routes.begin();
-  Sound.scene(['bridge','bridge','crypt','throne','crypt','crypt','throne','bridge','throne','throne'][g.stage]);spawnWave(true);
+  Sound.scene(['bridge','bridge','crypt','throne','crypt','crypt','throne','bridge','throne','throne'][g.stage]);
+  if(slot)Adventure.restore(slot);
+  else spawnWave(true);
+  Adventure.save();
+  if(slot)return;
   if(g.practice)say('自由试招 · 觉醒常满，技能无冷却',3.4);
   else if(!g.stage)say(g.abyss?'深渊 · 精英有特殊招式，强化矿双倍':'长按普攻追敌，清怪后自动前进',3.4);
   else say(Campaign.descriptions[g.stage],3.2);
@@ -7370,7 +7407,7 @@ function hit(e,base,opt={}){
     if(boss){shake(12);fx('nova',e.x,e.z,35,'#ffb54b',330,.78)}
     if(g.practice){
       after(.8,()=>{const i=g.enemies.indexOf(e);if(i>-1)g.enemies.splice(i,1);makeEnemy(e.kind,e.homeX,e.homeZ,i)})
-    }else {grantXP(e);Drops.spawn(e)}
+    }else {grantXP(e);Drops.spawn(e);g.savePending=true}
   }
 }
 // 每次攻击群体命中时只给镜头一次冲量。受击闪光始终绑定到真实的命中坐标。
@@ -7405,6 +7442,7 @@ function hurt(e,force=1,ground=false){
   fx('hit',p.x,p.z,p.y+94,'#ff6451',83,.26);shake(5);play('hurt');
   if(!p.hp){
     Duel.cancel();Mastery.reset();Drops.collectAll();g.defeat=true;g.endDelay=.9;p.frame=14;p.vy=247;p.vx=-p.dir*274;
+    Adventure.save();
     g.events=[];g.queue=[];g.shots=[]
   }
 }
@@ -13463,6 +13501,7 @@ function roomVictory(offer){
     if(g.stage===9){Sound.scene('win');play('win')}
     else play('clear')
   }else play('ready');
+  Adventure.save();
   Fortune.open(offer)
 }
 
@@ -13714,6 +13753,189 @@ const Academy=(()=>{
 })();
 
 
+// 每个职业一个进行中的冒险。成长、装备和已通关地图仍以原存档为准。
+// 只保存能重建战斗的数值。弹道、动画、按键和延迟回调不跨页面恢复。
+const Adventure=(()=>{
+  const key=j=>'cinderMoon.run.v1.'+j;
+  const temporary=new Map();
+  const counters=['score','kills','peak','total','shatters','perfects','damage','earnedXP',
+    'roomScore','roomKills','roomBreaks','roomPerfects'];
+  const uint=n=>Number.isSafeInteger(n)&&n>=0;
+  const between=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
+  const gear=e=>e?.kind==='gear'&&[e.slot,e.rank,e.tier,e.roll,e.affix,e.trait,e.set].every(uint)&&
+    e.slot<4&&e.rank>0&&e.rank<=10&&e.tier<5&&e.roll<3&&e.affix>=2&&e.affix<=4&&e.trait<6&&e.set<4;
+  const amount=n=>uint(n)&&n<=9999;
+  const loot=e=>gear(e)||(['gold','ore'].includes(e?.kind)&&amount(e.count));
+
+  function valid(s,j){
+    if(!s||s.job!==j||!uint(s.at)||!uint(s.stage)||s.stage>=zones.length||
+       typeof s.abyss!=='boolean'||typeof s.looted!=='boolean'||
+       !Array.isArray(s.relics)||s.relics.length>5||!s.relics.every(id=>typeof id==='string')||
+       !counters.every(k=>uint(s[k])))return false;
+    const map=Dungeons.maps[s.stage];
+    if(!Array.isArray(s.path)||s.path[0]!==0||s.path.length>map.length||
+       !s.path.every((id,i)=>uint(id)&&map[id]&&(!i||map[s.path[i-1]].next.includes(id))))return false;
+    const room=s.path.at(-1),plan=March.plan(s.stage,room,s.abyss);
+    if(!uint(s.round)||!plan.rounds[s.round]||!between(s.hp,0,1)||!between(s.energy,0,200)||
+       !between(s.x,0,plan.width)||!between(s.z,-plan.depth,plan.depth)||
+       !Array.isArray(s.cd)||s.cd.length!==14||!s.cd.every(n=>between(n,0,600))||
+       !Array.isArray(s.pending)||s.pending.length>32||!s.pending.every(loot))return false;
+    if(s.phase==='retry')return true;
+    if(!s.hp)return false;
+    if(s.phase==='fight'){
+      const pack=plan.rounds[s.round].pack;
+      return Array.isArray(s.enemies)&&s.enemies.length<=pack.length+2&&
+        (!s.enemies.length||s.enemies.length>=pack.length)&&s.enemies.every(e=>
+          between(e?.hp,0,1)&&between(e.x,0,plan.width)&&between(e.z,-plan.depth,plan.depth)&&
+          typeof e.enraged==='boolean'&&typeof e.lethal==='boolean');
+    }
+    if(s.round!==plan.rounds.length-1)return false;
+    if(s.phase==='cleared')return true;
+    if(s.phase==='exit')return map[room].next.length>0;
+    return s.phase==='cards'&&['treasure','boss'].includes(map[room].kind)&&
+      [-1,0,1,2].includes(s.selected)&&Array.isArray(s.cards)&&s.cards.length===3&&
+      s.cards.every(c=>amount(c?.gold)&&amount(c.ore)&&gear(c.item));
+  }
+  function readSlot(j){
+    try{
+      const raw=temporary.has(j)?temporary.get(j):localStorage.getItem(key(j));
+      if(!raw||raw.length>32768)return null;
+      const s=JSON.parse(raw);
+      return valid(s,j)?s:null;
+    }catch{return null}
+  }
+  function capture(){
+    const {p,battle:b,road:r}=g,offer=r.offer;
+    const phase=g.defeat?'retry':offer?'cards':r.ready?'exit':g.clearing?'cleared':'fight';
+    const s={at:Date.now(),job:g.job,stage:g.stage,abyss:g.abyss,path:r.path,phase,
+      round:b.index+(March.moving()?1:0),looted:Gear.looted,relics:Routes.ids(),
+      hp:p.hp/p.maxHp,energy:p.energy,x:p.x,z:p.z,cd:p.cd,pending:Drops.pending,
+      enemies:b.phase==='fight'?g.enemies.map(e=>({
+        hp:e.hp/e.maxHp,x:e.x,z:e.z,enraged:e.enraged,lethal:!!e.bossState?.lethal
+      })):[]};
+    for(const k of counters)s[k]=g[k];
+    if(offer){s.cards=offer.cards;s.selected=offer.selected}
+    return s
+  }
+  function save(){
+    if(!g||g.practice||!g.battle||g.stale)return false;
+    g.savePending=false;g.nextSave=g.time+3;
+    const offer=g.road.offer;
+    const complete=g.stage===zones.length-1&&offer?.kind==='boss'&&offer.selected>=0;
+    const raw=complete?null:JSON.stringify(capture());
+    try{
+      if(complete)localStorage.removeItem(key(g.job));
+      else localStorage.setItem(key(g.job),raw);
+      temporary.delete(g.job);
+      return g.build.local&&Gear.local
+    }catch{
+      temporary.set(g.job,raw);
+      return false
+    }
+  }
+  function tick(){
+    if(!g.practice&&(g.savePending||g.time>=g.nextSave))save()
+  }
+  function restore(s){
+    const p=g.p,r=g.road;
+    for(const k of counters)g[k]=s[k];
+    if(s.phase==='retry'){
+      g.score=g.roomScore;g.kills=g.roomKills;g.shatters=g.roomBreaks;g.perfects=g.roomPerfects;
+      g.earnedXP=0;spawnWave(true);return
+    }
+    // 关闭页面时仍在飞向角色的掉落只入库一次，随后立即写回空的掉落列表。
+    if(s.pending.length){
+      s.pending.forEach((item,i)=>Gear.collect(item,i<s.pending.length-1));
+      Gear.apply(p)
+    }
+    p.hp=s.hp*p.maxHp;p.energy=s.energy;p.cd=s.cd;p.x=s.x;p.z=s.z;g.camera=p.x;
+    r.path=s.path;g.wave=s.path.at(-1);r.done=s.path.slice(0,-1);
+    if(s.phase==='fight'){
+      spawnWave(true,s.round);
+      // 先用原有规则重建阵容和二阶段护卫，再还原生命和位置。避免复活已击败的敌人。
+      const boss=g.enemies.find(e=>e.kind===3);
+      if(boss&&s.enemies[0]?.enraged){
+        boss.hp=1;Duel.phase(boss);boss.bossState.lethal=s.enemies[0].lethal
+      }
+      for(const [i,e] of g.enemies.entries()){
+        const old=s.enemies[i];
+        if(!old)continue;
+        e.hp=Math.round(old.hp*e.maxHp);e.x=old.x;e.z=old.z;
+        if(!e.hp)e.signature=null
+      }
+      if(!g.battle.captain?.hp)g.battle.captain=null;
+      g.effects.length=0;
+      say('已继续 · '+Rooms.here().name+' · 第 '+(s.round+1)+' 波',1.6);
+      return
+    }
+    const b=g.battle=March.plan(g.stage,g.wave,g.abyss);
+    b.index=s.round;b.completed=b.rounds.length;b.phase='cleared';g.clearing=true;
+    Campaign.reset();
+    if(s.phase==='cleared'){after(.05,Rooms.clear);return}
+    r.done.push(g.wave);
+    if(s.phase==='exit'){r.ready=true;return}
+    const kind=Rooms.here().kind;
+    g.ended=kind==='boss';
+    // 不重复发奖，也不读取上次页面上生成的 HTML 或领取提示。
+    r.offer={kind,stage:g.stage,room:g.wave,selected:s.selected,cards:s.cards}
+  }
+  function slots(){
+    return jobs.map((_,i)=>readSlot(i)).filter(Boolean).sort((a,b)=>b.at-a.at)
+  }
+  function detail(s,compact=false){
+    const room=Dungeons.maps[s.stage][s.path.at(-1)];
+    const phase=s.phase==='cards'?(s.selected===-1?'待翻牌':'已领奖'):
+      s.phase==='retry'?'入口重试':s.phase==='fight'?'第 '+(s.round+1)+' 波':'已清场';
+    return zones[s.stage]+' · '+(compact||s.phase==='retry'?'':room.name+' · ')+phase
+  }
+  function refresh(){
+    const list=slots(),has=list.length>0;
+    $('start').parentElement.classList.toggle('has-run',has);
+    $('start').innerHTML=icon(has?'play':'swords')+(has?'继续冒险':'开始冒险')+icon('chevron','chev');
+    $('newAdventure').hidden=$('runDivider').hidden=$('runHint').hidden=!has;
+    if(has)$('runHint').textContent=list.length>1?list.length+' 份职业存档 · 选择进度':
+      jobs[list[0].job].name+' · '+(list[0].abyss?'深渊 ':'')+detail(list[0],true)
+  }
+  function load(j){
+    const s=readSlot(j);
+    if(!s){closeModal();refresh();return}
+    job=s.job;level=s.stage;abyss=s.abyss;practice=false;write('class',job);
+    launch(s)
+  }
+  function open(){
+    const list=slots();
+    if(!list.length){choose(false);return}
+    if(list.length===1){load(list[0].job);return}
+    modal('saves','继续冒险','<div class="save-list">'+list.map(s=>
+      '<button data-save="'+s.job+'"><span><b>'+jobs[s.job].name+' · '+(s.abyss?'深渊':'普通')+
+      '</b><small>'+detail(s)+'</small></span>'+icon('chevron')+'</button>'
+    ).join('')+'</div>',closeModal);
+    for(const btn of document.querySelectorAll('[data-save]'))btn.onclick=()=>load(+btn.dataset.save);
+    document.querySelector('[data-save]').focus()
+  }
+  function confirmNew(s){
+    modal('replace','已有冒险进度','<p class="muted">'+jobs[s.job].name+' · '+(s.abyss?'深渊':'普通')+
+      '<br>'+detail(s)+'</p><p class="muted">开始新冒险将覆盖这个职业的本局进度。<br>等级、装备和通关记录会保留。</p>'+
+      '<div class="menuitems"><button class="gold" id="loadSlot">继续冒险</button>'+
+      '<button class="silver" id="replaceSlot">覆盖并开始新冒险</button></div>',closeModal);
+    bind('loadSlot',()=>load(s.job));
+    bind('replaceSlot',()=>launch());
+    $('loadSlot').focus()
+  }
+  addEventListener('storage',e=>{
+    if(e.key!==null&&!e.key.startsWith('cinderMoon.run.v1.'))return;
+    if(page==='home'){refresh();if(menu==='saves')closeModal()}
+    if(menu==='replace')closeModal();
+    if(g&&!g.practice&&(e.key===null||e.key===key(g.job))){
+      g.stale=true;
+      Sound.pause(true);
+      modal('stale','存档已更改','<p class="muted">其他标签页已更改这个职业的进度，请重新载入最新存档。</p><button id="reloadSave" class="gold">重新载入</button>');
+      bind('reloadSave',()=>location.reload())
+    }
+  });
+  return {save,tick,restore,readSlot,refresh,open,confirmNew}
+})();
+
 // 菜单、职业存档、键鼠和多点触控。
 const icon=(id,cls='')=>`<svg aria-hidden="true" class="${cls}"><use href="#i-${id}"/></svg>`;
 const bind=(id,fn)=>{$(id).onclick=fn};
@@ -13775,6 +13997,7 @@ function showPage(id){
 }
 function home(){
   g=null;showPage('home');
+  Adventure.refresh();
   const high=read('best');$('record').hidden=!high;$('record').innerHTML=icon('trophy')+' 最高分 <b>'+high.toLocaleString()+'</b>'
 }
 function modal(id,title,body,back=null,large=false){
@@ -13788,6 +14011,7 @@ function modal(id,title,body,back=null,large=false){
 function guide(back=closeModal){
   play('open');
   modal('guide','操作指南',`<div class="guide">
+    <strong>存档</strong><div>每个职业的冒险自动保存在这个浏览器中。暂停可保存并返回标题，下次点「继续冒险」回到当前房间和波次。训练场不占用存档。清除网站数据会删除存档。</div>
     <strong>成长</strong><div>击杀敌人升级，每级获得 1 SP，最高 30 级。点角色头像或按 <kbd>K</kbd> 加点。3 级后可在两条转职路线间免费切换，获得专属被动和两种觉醒。训练场可直接试用满级角色。</div>
     <strong>套装</strong><div>在装备强化里查看套装。穿戴同一套的两件或四件可激活效果，也能混搭两套两件装。</div>
     <strong>推进</strong><div>每间有 2 至 4 波敌人。左上角显示波次和剩余敌人。清掉一波后向右走、点「点击前进」或长按普攻都能追击。原地等待时增援也会赶来。留意脚下的金色阵圈和后方伏兵，最后一波才会开门。</div>
@@ -13802,7 +14026,7 @@ function guide(back=closeModal){
     <strong>反击</strong><div>在攻击落下前 0.2 秒闪避，成功时获得 18 点觉醒值，2.1 秒内伤害提高 28%。打空青色韧性条会打断精英或首领，破防期间多打 40% 伤害。</div>
     <strong>觉醒</strong><div>命中积攒觉醒值。100 点可用一觉 <kbd>R</kbd>，攒到 200 点可用二觉 <kbd>T</kbd>。</div>
     <strong>装备</strong><div>白、绿、紫、粉、橙五种品质。点右上角宝石或按 <kbd>I</kbd> 换装。强化消耗金币和矿石，部位等级换装后保留。</div>
-    <strong>遗物</strong><div>每通过一个奇数关，可选一件本局遗物。搭配有共鸣的遗物能增强效果，重试时保留，回到选角后清空。</div>
+    <strong>遗物</strong><div>每通过一个奇数关，可选一件本局遗物。搭配有共鸣的遗物能增强效果，继续冒险和重试时保留，开始新冒险后清空。</div>
     <strong>难度</strong><div>普通和深渊共享职业进度。深渊精英多出范围招式，怪物更强，击杀掉落的强化矿翻倍。</div>
     <strong>闯关</strong><div>通关后回满生命，失败可重试当前关。各职业独立存档。按 <kbd>Esc</kbd> 暂停。</div>
     </div><button class="gold" id="gotIt">知道了</button>`,back,true);
@@ -13848,7 +14072,7 @@ function updateEnter(){
   $('enter').innerHTML=practice?icon('dummy')+'进入训练场':'进入'+zones[level]+icon('chevron')
 }
 function choose(training){
-  if(g&&!g.practice)Drops.collectAll();
+  if(g&&!g.practice&&!g.stale){Drops.collectAll();Adventure.save()}
   g=null;practice=training;showPage('choose');play('open');
   $('pickLabel').textContent=training?'TRAINING':'SELECT CLASS';
   $('roster').innerHTML=jobs.map((t,i)=>`<button type="button" class="job" style="--pos:${pos(i)};--accent:${['#ff9c87','#d4a3ff','#ffcd6b','#68fcdc'][i]}">
@@ -13868,7 +14092,12 @@ function chooseDifficulty(){
   })
 }
 function start(){
-  showPage('arena');newRun(job,practice,level,abyss,Academy.current());presetUI();play('start');
+  const slot=!practice&&Adventure.readSlot(job);
+  if(slot){Adventure.confirmNew(slot);return}
+  launch()
+}
+function launch(slot=null){
+  showPage('arena');newRun(job,practice,level,abyss,Academy.current(),slot);presetUI();play('start');
   $('heroHead').style.setProperty('--pos',pos(job));
   $('className').textContent=g.type.name;
   $('bag').hidden=practice;$('bag').title='装备强化 [I]';
@@ -13892,7 +14121,8 @@ function start(){
     b.onpointerup=b.onpointercancel=b.onlostpointercapture=end;
     b.onclick=ev=>{if(!ev.detail)queueAction(i)}
   });
-  Academy.icons();resize();hud();render()
+  Academy.icons();resize();hud();render();
+  if(g.road.offer)Fortune.open(g.road.offer)
 }
 function updateButtons(){
   controls.buttons=new Set(taps.values());
@@ -13972,7 +14202,7 @@ function hud(){
 }
 function equipment(back){
   if(!g||g.practice)return;
-  if(!g.defeat&&!g.ended)Drops.collectAll();
+  if(!g.defeat&&!g.ended){Drops.collectAll();Adventure.save()}
   releaseInputs();menu='gear';
   backAction=()=>{Gear.apply(g.p);hud();back()};
   Gear.open(backAction)
@@ -13980,16 +14210,21 @@ function equipment(back){
 function pause(){
   if(!g||g.ended||g.defeat)return;
   Sound.pause(true);
-  const label=g.practice?'结束训练':'退出冒险';
+  if(!g.practice)Drops.collectAll();
+  const stored=Adventure.save();
+  const exit=g.practice?'<button id="quit">结束训练 · 选择职业</button>':
+    `<div class="save-state${stored?'':' warn'}" role="status">${stored?'进度已保存到此浏览器':'无法保存到浏览器，关闭页面后可能丢失进度'}</div>
+    <div class="row toggles"><button id="saveExit">${stored?'保存并返回标题':'返回标题'}</button><button id="quit">选择职业</button></div>`;
   modal('pause','游戏暂停',`<div class="menuitems">
   <button class="gold" id="resume">${icon('play')}继续游戏</button>
+  ${exit}
   <div class="row toggles"><button id="manual">${icon('book')}操作指南</button><button id="classBook">技能图鉴</button></div>
   <div class="row toggles"><button id="snd">${icon(soundOn?'sound':'mute')}${soundOn?'关闭声音':'开启声音'}</button>
   ${!$('full').hidden?'<button id="zoom">'+icon('screen')+'切换全屏</button>':''}</div>
   <div class="row toggles"><button id="editGrowth">${icon('swords')}转职加点</button>${g.practice?'':'<button id="editGear">'+icon('gem')+'装备强化</button>'}</div>
   <div class="row toggles"><button id="qualityBtn">画质　${Quality.name}</button><span class="readout">${Quality.fps?Quality.fps+' FPS · ':''}${canvas.width} × ${canvas.height}</span></div>
-  ${Routes.summary()}
-  <button id="quit">${label} · 选择职业</button></div>`,closeModal);
+  ${Routes.summary()}</div>`,closeModal);
+  if(!g.practice)bind('saveExit',()=>{Adventure.save();home()});
   bind('qualityBtn',()=>{Quality.select((Quality.mode+1)%4);write('quality',Quality.mode);resize();render();pause()});
   bind('resume',closeModal);bind('manual',()=>guide(pause));bind('classBook',()=>book(pause));
   bind('snd',()=>{toggleAudio();pause()});
@@ -14035,7 +14270,7 @@ stick.onpointermove=stickMove;
 stick.onlostpointercapture=stick.onpointerup=stick.onpointercancel=e=>{
   if(e.pointerId===pointerStick){pointerStick=null;controls.x=controls.z=0;$('knob').style.transform=''}
 };
-bind('start',()=>choose(false));bind('practice',()=>choose(true));bind('guide',()=>guide());bind('back',home);
+bind('start',Adventure.open);bind('newAdventure',()=>choose(false));bind('practice',()=>choose(true));bind('guide',()=>guide());bind('back',home);
 bind('difficulty',chooseDifficulty);bind('assist',()=>{Duel.assist();if(playing())hud()});
 bind('advanceWave',March.advance);bind('miniMap',AtlasUI.expanded);bind('selectMap',AtlasUI.select);bind('book',()=>book());bind('enter',start);bind('sound',toggleAudio);bind('full',toggleFull);
 bind('manageClass',()=>Academy.open());
@@ -14063,10 +14298,10 @@ addEventListener('keydown',e=>{
   if(k==='KeyK'&&page!=='home'){
     e.preventDefault();if(!e.repeat)$(page==='choose'?'manageClass':'hud').click();return
   }
-  if(e.target.tagName==='BUTTON'&&(k==='Enter'||k==='Space')&&page!=='arena')return;
+  if((e.target.tagName==='BUTTON'||e.target.tagName==='A')&&(k==='Enter'||k==='Space')&&page!=='arena')return;
   if(page!=='arena'){
     if(e.repeat)return;
-    if(['Space','Enter'].includes(k)){e.preventDefault();page==='home'?choose(false):start()}
+    if(['Space','Enter'].includes(k)){e.preventDefault();page==='home'?Adventure.open():start()}
     else if(page==='choose'&&k==='Escape')home();
     else if(page==='choose'&&k.startsWith('Arrow')){
       const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-2,ArrowDown:2}[k];pick((job+d+4)%4);play('select')
@@ -14086,8 +14321,10 @@ addEventListener('keyup',e=>{controls.keys.delete(e.code);updateButtons()});
 addEventListener('pointerdown',()=>Sound.unlock(),true);
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('blur',()=>{releaseInputs();if(playing())pause()});
+addEventListener('pagehide',Adventure.save);
+addEventListener('pageshow',()=>{if(page==='home')Adventure.refresh()});
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){releaseInputs();if(playing())pause()}
+  if(document.hidden){releaseInputs();if(playing())pause();else Adventure.save()}
   Sound.pause(document.hidden||menu==='pause')
 });
 addEventListener('resize',()=>{resize();if(g)render()});
@@ -14103,6 +14340,7 @@ function frame(ms){
     if(g.slow>0&&!g.cut){g.slow=max(0,g.slow-dt);unused+=dt*.36}
     else unused+=dt;
     while(unused>=1/90&&playing()){step(1/90);unused-=1/90}
+    Adventure.tick();
     refreshHUD(ms);
     if(!frozen||g.time!==prior||tier!==Quality.level)render(dt)
   }else if(page!=='arena'&&ms-menuFrame>33&&!reduceMotion){fireflies(ms*.001);menuFrame=ms}
