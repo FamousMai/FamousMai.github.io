@@ -140,7 +140,7 @@ function show(over){
  $('again').textContent=over?'再来一局':'重新开始';$('cancel').textContent=over?'返回大厅':'继续玩';modal.hidden=false;$('again').focus({preventScroll:true})
 }
 $('share').onclick=async()=>{
- const url='https://famousmai.github.io/game/jelly-pop/';
+ const url='https://wishaigame.com/game/jelly-pop/';
  const text='我在《果冻爆爆》用 20 步拿了 '+state.score+' 分，你能超过我吗？';
  if(navigator.share){
  try{await navigator.share({title:'果冻爆爆',text,url});return}

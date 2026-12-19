@@ -628,7 +628,7 @@ $('again').onclick=()=>mode==='pause'?resume():mode==='finish'?start():garage();
 $('other').onclick=()=>{if(panel==='tour')paints();else if(panel==='paint')trophy();else if(mode==='finish')circuit(course+1);else start()};
 $('leave').onclick=garage;
 $('share').onclick=async()=>{
- const url='https://famousmai.github.io/game/neon-drift/',t='《霓虹狂飙》'+routes[course]+'第 '+s.rank+' 名，用时 '+timeString(s.elapsed)+'，完美出弯 '+s.perfect+' 次。你能快过我吗？';
+ const url='https://wishaigame.com/game/neon-drift/',t='《霓虹狂飙》'+routes[course]+'第 '+s.rank+' 名，用时 '+timeString(s.elapsed)+'，完美出弯 '+s.perfect+' 次。你能快过我吗？';
  if(navigator.share)try{await navigator.share({title:'霓虹狂飙',text:t,url});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t+' '+url);text('share','已复制')}catch{prompt('复制战绩与链接',t+' '+url)}
 }

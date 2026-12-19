@@ -263,7 +263,7 @@ function dialog(over){
  $('again').textContent=over?'再来一局':'继续游戏';
 }
 $('share').onclick=async()=>{
- const text='我在《猫猫叠高高》叠了 '+steps+' 层，拿到 '+points+' 分！你能叠多高？', url='https://famousmai.github.io/game/cat-stack/';
+ const text='我在《猫猫叠高高》叠了 '+steps+' 层，拿到 '+points+' 分！你能叠多高？', url='https://wishaigame.com/game/cat-stack/';
  if(navigator.share)try{await navigator.share({title:'猫猫叠高高',text,url});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='已复制成绩'}catch{prompt('复制成绩与链接',text+' '+url)}
 };

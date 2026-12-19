@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const production = location.protocol === 'https:' && location.hostname === 'famousmai.github.io';
+  const production = location.origin === 'https://wishaigame.com';
   const measurementId = 'G-WZCK5GYWYN';
   const storageKey = 'mai:privacy:v1';
   const footer = document.querySelector('.site-privacy');
@@ -123,7 +123,15 @@
       const selected = name => action === 'accept' ||
         (action === 'save' && panel.querySelector('[name=' + name + ']').checked);
       choice = { analytics: selected('analytics'), ads: selected('ads') };
-      try { localStorage.setItem(storageKey, JSON.stringify(choice)); } catch { /* page only */ }
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(choice));
+      } catch {
+        // A full store can reject a write but still return an old opt-in on reload.
+        const saved = readChoice();
+        if ((saved?.analytics && !choice.analytics) || (saved?.ads && !choice.ads)) {
+          try { localStorage.removeItem(storageKey); } catch { /* storage disabled */ }
+        }
+      }
       panel.hidden = true;
       apply(choice);
     });

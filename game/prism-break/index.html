@@ -235,7 +235,7 @@ function toggle(){
 $('pause').onclick=toggle;$('again').onclick=()=>over?init():toggle();
 $('other').onclick=async()=>{
  if(!over){init();return}
- let text='我在《棱镜裂变》打出 '+peak+' 连击，得了 '+score+' 分。试试你能打多少？',url='https://famousmai.github.io/game/prism-break/';
+ let text='我在《棱镜裂变》打出 '+peak+' 连击，得了 '+score+' 分。试试你能打多少？',url='https://wishaigame.com/game/prism-break/';
  if(navigator.share)try{await navigator.share({title:'棱镜裂变',text,url});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);$('other').textContent='已复制成绩'}catch{prompt('复制成绩与链接',text+' '+url)}
 };
