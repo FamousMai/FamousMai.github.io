@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 250" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="glaze" x2="0.14" y2="1">
+      <stop stop-color="#ffb455"/><stop offset=".09" stop-color="#fff1bb"/>
+      <stop offset=".32" stop-color="#fffae2"/><stop offset=".58" stop-color="#fae7bd"/>
+      <stop offset=".75" stop-color="#dbc09a"/><stop offset=".76" stop-color="#ad907a"/>
+      <stop offset=".94" stop-color="#9a7563"/><stop offset="1" stop-color="#ffbb68"/>
+    </linearGradient>
+    <linearGradient id="neck" x2="0" y2="1">
+      <stop stop-color="#ffa737"/><stop offset=".22" stop-color="#fffbcb"/>
+      <stop offset=".57" stop-color="#ffe4a0"/><stop offset=".59" stop-color="#ae8057"/><stop offset="1" stop-color="#603b37"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".12" y2="1">
+      <stop stop-color="#10284a"/><stop offset=".33" stop-color="#357297"/>
+      <stop offset=".6" stop-color="#103a61"/><stop offset="1" stop-color="#171b2e"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".13" y2="1">
+      <stop stop-color="#ff7934"/><stop offset=".24" stop-color="#ff3316"/>
+      <stop offset=".65" stop-color="#d71912"/><stop offset="1" stop-color="#7a0811"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(22 164) rotate(-18)">
+    <g stroke="#280f0b" stroke-width="4">
+      <path d="M255-60Q285-72 288-55C295-27 295 31 287 55Q285 68 256 60Z" fill="url(#blue)"/>
+      <path d="M8-20C46-19 90-9 113-47C135-86 150-99 190-98Q235-97 277-62C289-47 289 45 277 62Q228 100 190 98C147 97 132 82 113 47C89 9 46 19 8 20Z" fill="url(#glaze)"/>
+    </g>
+    <path d="M115-48C128-71 150-108 207-94C171-94 151-86 136-65L129-55Z" fill="#fff5ac"/>
+    <path d="M99-29Q80-8 104 30L65 17 53-17Z" fill="#563b35" opacity=".6"/>
+    <path d="M149-88C109-62 110 63 151 89M161-93C122-70 121 68 162 93M264-70C276-40 278 39 264 71M274-63C286-28 285 27 274 63" stroke="url(#blue)" stroke-width="4"/>
+    <path d="M105-35C105-20 108 20 104 34L121 56Q112 27 117 11Q102-2 121-57Z" fill="#204770"/>
+    <!-- Cobalt mountain and cloud motifs -->
+    <g transform="rotate(90 203 0)" fill="url(#blue)">
+      <path d="M130 13l20-23 7 5 16-24 8 5 12-15 19 30 13 5 7-9 16 23 12-7 18 10-24 7-20-6-6-6-13 3-12-10-12-22-3 17 6 11-18-16-6 16 5 1-19 2Z"/>
+      <path d="M135 16q33-9 56-3l-23 2 34 5 21-3 22 5-34 2 18 3-25 1-24-6-25 1 9-4Zm58 16 45 1 14-5 21 4-36 5Z"/>
+      <path d="M199-34q13-10 21 0 2-16 16-7l9-2-7 6 3-3q-12-4-20 10-6-8-22-4Zm-51 6q7-5 12-1l5-7-4 10Zm97 5q10-6 15 1l6-4-6 8Z"/>
+      <circle cx="214" cy="-20" r="5"/>
+    </g>
+    <path d="M198-79Q158-70 150-27L167-41 166-33 175-48 185-51 180-57 189-67 189-62Z" fill="#fff" opacity=".85"/>
+    <path d="M137-63Q154-84 189-83M113-36l5-7M246-53l19 9" stroke="#fff9da" stroke-width="5"/>
+    <path d="M257 60Q277 43 271 3L266 20 258 30 261 41Z" fill="#ffe1a1" opacity=".66"/>
+    <!-- Porcelain lip -->
+    <path d="M16-21C27-24 27 25 16 22L36 20Q45 0 35-20Z" fill="url(#blue)"/>
+    <path d="M44-19Q52-7 44 19" stroke="#29416a" stroke-width="4"/>
+    <path d="M-2-25H14C29-25 29 25 14 25H-2Z" fill="url(#neck)" stroke="#2c1611" stroke-width="3"/>
+    <ellipse rx="13" ry="25" fill="#f3c283" stroke="#291718" stroke-width="3"/>
+    <ellipse rx="8" ry="19" fill="#431b0f" stroke="#a95a29" stroke-width="2"/>
+    <path d="M-7 11Q-3-3 7 1Q6 17 1 18Z" fill="#f4980e"/>
+    <path d="M-9-15Q-3-27 3-21M14-14l4 9" stroke="#fffac6" stroke-width="4"/>
+    <!-- Knotted red ribbons -->
+    <g stroke="#400f0c" stroke-width="3">
+      <path d="M72 8C66 38 82 46 58 73Q52 82 61 96L72 82 89 89C78 68 110 45 86 13Z" fill="url(#silk)"/>
+      <path d="M81 10C115 29 105 61 139 74Q111 72 103 68L105 81Q94 75 94 54Z" fill="url(#silk)"/>
+      <path d="M74-19Q46-34 37-23Q28-14 32 6Q34 18 71 5L83-3Q97-36 106-24Q115-12 102 1Q95 7 79 8Z" fill="url(#silk)"/>
+      <path d="M60-24Q75-34 85-26Q69-4 91 21Q87 30 66 24Q55 10 60-24Z" fill="url(#silk)"/>
+      <path d="M70-5Q80-13 88-7L95 8 81 19Q66 16 67 2Z" fill="url(#silk)"/>
+    </g>
+    <path d="M30-11Q39-24 60-15L49-15 58-9 41-14ZM59-19l16-7-12 12ZM71-4l11-2-9 7ZM75 33l8 14-16 26Q76 58 75 33" fill="#ffac54"/>
+    <path d="M36 2Q37 12 56 1L48 2 58-2Q38-8 36 2ZM88 10l7 19-3 19-6-23-6-9ZM91-3q15-5 13-14Q96-17 91-3" fill="#800c0d"/>
+  </g>
+</svg>

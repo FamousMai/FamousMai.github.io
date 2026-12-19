@@ -191,10 +191,11 @@ async function play(g) {
 try {
   await page.goto(origin+'/game/');
   await page.locator('[data-action=reject]').click();
-  for(const [tab,n] of [['all',29],['arcade',9],['mini',20]]) {
+  for(const [tab,n] of [['all',30],['arcade',10],['mini',20]]) {
     await page.locator('[data-view='+tab+']').click();
     assert.equal(await page.locator('section>a:visible').count(),n);
     assert.equal(await page.locator('section>a[href="./cinder-moon/index.html"]:visible').count(),tab==='mini'?0:1);
+    assert.equal(await page.locator('section>a[href="./pour/"]:visible').count(),tab==='mini'?0:1);
     assert.equal(await page.locator('[data-view='+tab+']').getAttribute('aria-pressed'),'true');
   }
   for(const game of all) {

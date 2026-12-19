@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#210f0b">
+  <meta name="google-adsense-account" content="ca-pub-7909903739221727">
+  <meta name="description" content="《倒酒江湖》看准指针，按住倒酒，松手收壶。挑战随机刻度，看看谁是酒桌神算！">
+  <title>倒酒江湖 · MAI ARCADE</title>
+  <link rel="icon" href="./bottle.svg">
+  <link rel="preload" href="./brush.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="/services.js"></script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main data-state="ready">
+    <div class="room" aria-hidden="true"><img src="./tavern.webp" fetchpriority="high" alt=""></div>
+    <header>
+      <a class="tool" href="../#arcade" title="返回大厅" aria-label="返回大厅">
+        <svg viewBox="0 0 24 24"><path d="M20 12H4m8-8-8 8 8 8"/></svg>
+      </a>
+      <div class="best">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 4H3Q2 13 9 13M21 4h4q1 9-6 9M14 17v5m-5 2h10"/><path fill="#fbbc39" d="M7 3h14q0 14-7 14T7 3Z"/></svg>
+        <span>最佳误差</span> <b id="best">—</b>
+      </div>
+      <button class="tool" id="sound" aria-pressed="true" aria-label="音效" title="音效">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path class="on" d="M16.5 8.5q3 3.5 0 7M19.5 5q6 7 0 14"/><path class="off" d="m17 9 6 6m0-6-6 6"/></svg>
+      </button>
+      <button class="tool" id="help" aria-label="玩法说明" title="玩法说明">
+        <svg viewBox="0 0 24 24"><path d="M6.7 8a5.3 5 0 1 1 8 4.2Q12 13.5 12 16m0 4v.2" stroke-width="2.9"/></svg>
+      </button>
+    </header>
+    <h1><span>倒酒江湖</span><i aria-hidden="true">小酌</i></h1>
+
+    <div class="rig">
+      <svg class="glass" viewBox="0 0 320 660" aria-hidden="true">
+        <defs>
+          <linearGradient id="glass" x2="1" y2=".05">
+            <stop stop-color="#ffcf80" stop-opacity=".8"/><stop offset=".035" stop-color="#ffedce" stop-opacity=".65"/>
+            <stop offset=".09" stop-color="#522710" stop-opacity=".42"/><stop offset=".16" stop-color="#ffeac6" stop-opacity=".24"/>
+            <stop offset=".34" stop-color="#ffe1ac" stop-opacity=".08"/><stop offset=".65" stop-color="#c5eff7" stop-opacity=".09"/>
+            <stop offset=".85" stop-color="#ffead1" stop-opacity=".28"/><stop offset=".935" stop-color="#512716" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#ffe7ab" stop-opacity=".8"/>
+          </linearGradient>
+          <linearGradient id="edge">
+            <stop stop-color="#ffcc79"/><stop offset=".2" stop-color="#fffbe9"/><stop offset=".57" stop-color="#ffc275"/>
+            <stop offset=".94" stop-color="#fffde1"/><stop offset="1" stop-color="#ffc96d"/>
+          </linearGradient>
+          <linearGradient id="base" x2=".08" y2="1">
+            <stop stop-color="#fffacd"/><stop offset=".38" stop-color="#c97527"/>
+            <stop offset=".61" stop-color="#572112"/><stop offset=".88" stop-color="#ffbc53"/><stop offset="1" stop-color="#ffe59d"/>
+          </linearGradient>
+          <linearGradient id="wine" x2=".12" y2="1">
+            <stop stop-color="#ffed64"/><stop offset=".19" stop-color="#ffab0d"/><stop offset=".6" stop-color="#ea5302"/>
+            <stop offset=".89" stop-color="#b72902"/><stop offset="1" stop-color="#ff9610"/>
+          </linearGradient>
+          <linearGradient id="shine">
+            <stop stop-color="#ffbb10"/><stop offset=".12" stop-color="#ffda17" stop-opacity=".5"/>
+            <stop offset=".38" stop-color="#ff9d08" stop-opacity="0"/><stop offset=".7" stop-color="#fff995" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#fc7e03"/>
+          </linearGradient>
+          <radialGradient id="shadow"><stop stop-color="#1c0504"/><stop offset=".72" stop-color="#280705" stop-opacity=".78"/><stop offset="1" stop-color="#481507" stop-opacity="0"/></radialGradient>
+          <clipPath id="inside"><path d="M35 317H285L258 594C256 621 64 621 62 594Z"/></clipPath>
+          <path id="spark" d="M0-25Q3-3 17 0 3 3 0 25-3 3-17 0-3-3 0-25" fill="#fff4c8"/>
+        </defs>
+        <ellipse cx="150" cy="633" rx="173" ry="30" fill="url(#shadow)"/>
+        <path d="M23 317 50 609C55 650 265 650 270 609L297 317" fill="url(#glass)" stroke="#26120e" stroke-width="9"/>
+        <path d="M49 591C56 624 264 624 271 591L269 612C261 651 59 651 51 612Z" fill="url(#base)"/>
+        <ellipse cx="160" cy="594" rx="99" ry="20" fill="#ffd07c" fill-opacity=".18" stroke="#ffedc3" stroke-width="3"/>
+        <path d="M23 317C22 287 298 287 297 317" fill="#fff2c1" fill-opacity=".14" stroke="url(#edge)" stroke-width="5"/>
+        <path d="M32 321C38 295 274 295 288 321" stroke="#fffbdc" stroke-width="2.5" fill="none" opacity=".7"/>
+        <g clip-path="url(#inside)">
+          <g id="liquid">
+            <path id="fill" fill="url(#wine)"/>
+            <path id="refraction" fill="url(#shine)"/>
+            <ellipse cx="160" cy="595" rx="93" ry="16" stroke="#ffe967" stroke-width="4" fill="none" opacity=".66"/>
+            <g id="bubbles" fill="#ffef9a"></g>
+            <path id="surface" fill="#ffcf2f" stroke="#fff3a1" stroke-width="4"/>
+          </g>
+        </g>
+        <g id="flow" fill="none" stroke-linecap="round">
+          <path id="stream" stroke="#ffab0e"/>
+          <path id="glint" stroke="#fff7a9"/>
+          <ellipse id="ripple" cx="160" rx="38" ry="7" stroke="#fffdc3" stroke-width="3"/>
+          <g id="drops" fill="#ffdb43"></g>
+        </g>
+        <g fill="none" stroke="url(#edge)">
+          <path d="M23 317 50 609C55 650 265 650 270 609L297 317M23 317C27 348 293 348 297 317" stroke-width="5"/>
+          <path d="M34 330 61 598Q65 610 101 613M286 330 259 598Q255 610 218 613" stroke-width="2.5" opacity=".7"/>
+          <path d="M33 323C56 341 264 341 287 323M52 608C70 638 250 638 268 608" stroke-width="2.5"/>
+        </g>
+        <g fill="#fffbe4">
+          <path d="M45 345 69 350 77 528 60 499ZM64 515 77 543 79 571 70 560Z" opacity=".5"/>
+          <path d="M258 349 279 344 258 518 246 543Z" opacity=".38"/>
+          <path d="M40 334 47 339 55 424ZM244 560 257 529 250 590 241 599ZM55 604Q64 624 102 627L79 619Z"/>
+          <path d="M80 354 86 354 90 424 84 410ZM246 353 252 351 247 412Z" opacity=".25"/>
+          <path d="M35 325Q50 340 116 339L81 334Z"/>
+        </g>
+        <path id="ticks" stroke="#ffeac1" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <g class="stars">
+          <use href="#spark" transform="translate(44 327)"/>
+          <use href="#spark" transform="translate(74 349) scale(.45)"/>
+          <use href="#spark" transform="translate(263 600) scale(.68)"/>
+        </g>
+      </svg>
+      <img class="bottle" src="./bottle.svg" alt="青花酒壶" draggable="false">
+      <div class="marker">
+        <div class="line"></div>
+        <div class="flag"><span>目标</span><strong id="target"></strong></div>
+      </div>
+    </div>
+
+    <div class="reading"><span id="label">当前</span> <strong id="amount">0.00%</strong></div>
+    <div id="result" role="status" hidden>
+      <div id="rank"></div>
+      <div id="difference"></div>
+    </div>
+    <div class="controls">
+      <button class="action" id="pour" aria-describedby="hint">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+            <path d="M13 21a10 10 0 1 1 15-9"/>
+            <path d="M5 16a15 15 0 0 1 19-14" opacity=".6"/>
+          </g>
+          <path fill="currentColor" d="M16 24V12a3 3 0 0 1 6 0v7a3 3 0 0 1 5 1 3 3 0 0 1 5 2q5-2 5 4v2q0 4-4 10H17L8 27q-2-4 2-5 2-1 6 2"/>
+        </svg>
+        <span>按住倒酒</span>
+      </button>
+      <button class="action" id="again" hidden>再来一杯</button>
+      <div id="hint"><span class="keys">长按 <kbd>空格</kbd> 或按钮</span><span class="touch">按住加速</span>，左右滑动减速，松手收壶</div>
+      <div id="keyboard" hidden>按住 <kbd>Shift</kbd> 减速，松开倒酒键收壶</div>
+      <div id="remark" hidden></div>
+    </div>
+    <dialog aria-labelledby="rules">
+      <h2 id="rules">玩法说明</h2>
+      <p>每杯随机抽一个目标。看准指针，让酒面尽量贴近金色虚线。</p>
+      <p>按住按钮或空格键倒酒，越按越快。想慢点倒？按住按钮向左或向右滑，或在按空格时按住 Shift。</p>
+      <p>松手立刻停，满杯自动停。实倒酒量保留两位小数，越接近目标，称号越高。</p>
+      <p>误差在 0.1 个百分点以内，就是「酒桌神算」。最佳误差保存在当前浏览器。</p>
+      <form method="dialog"><button class="action">知道了</button></form>
+    </dialog>
+  </main>
+</body>
+</html>

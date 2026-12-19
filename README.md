@@ -2,7 +2,9 @@
 
 打开[游戏大厅](https://wishaigame.com/game/)即可选游戏，也可以从[个人主页](https://wishaigame.com/index.html)进入。
 
-大厅共 29 款游戏。[轻挑战](https://wishaigame.com/game/#mini)包含 20 款游戏，每款 6 关。[经典街机](https://wishaigame.com/game/#arcade)共 9 款，包含地下城动作游戏[烬月之刃](game/cinder-moon/index.html)。随机按钮只从当前分类中抽取游戏。
+大厅共 30 款游戏。[轻挑战](https://wishaigame.com/game/#mini)包含 20 款游戏，每款 6 关。[经典街机](https://wishaigame.com/game/#arcade)共 10 款，包含[倒酒江湖](https://wishaigame.com/game/pour/)和地下城动作游戏[烬月之刃](game/cinder-moon/index.html)。随机按钮只从当前分类中抽取游戏。
+
+《倒酒江湖》每杯都会随机指定一个目标刻度。按住按钮或空格键倒酒，按得越久酒流越快。按住按钮左右滑动或按住 Shift 可以减速。松手收壶后，越接近目标，酒桌称号越高。最佳误差和音效偏好保存在当前浏览器。
 
 《烬月之刃》会在当前浏览器中为每个职业自动保存一局冒险。暂停后可选「保存并返回标题」，下次点「继续冒险」回到原来的房间和波次。训练场不会覆盖存档。存档不跨设备同步，清除本站数据会将其删除。
 

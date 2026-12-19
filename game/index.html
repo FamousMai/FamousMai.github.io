@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080a16">
 <meta name="google-adsense-account" content="ca-pub-7909903739221727">
-<meta name="description" content="MAI ARCADE 游戏大厅，29 款在线小游戏，支持键盘和触屏操作。进入烬月之刃挑战地下城，体验 20 款轻挑战，或重温赛车、格斗、消除等经典街机。">
+<meta name="description" content="MAI ARCADE 游戏大厅，30 款在线小游戏，支持键盘和触屏操作。在倒酒江湖练手感，进入烬月之刃挑战地下城，或体验 20 款轻挑战。">
 <link rel="stylesheet" href="/privacy-controls.css">
 <script defer src="/services.js"></script>
 <title>游戏大厅 · MAI ARCADE</title>
@@ -134,6 +134,15 @@ a{border-radius:12px}
 .cinder .pic:after{background:linear-gradient(90deg,#180e29,transparent 34%)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.cinder img{transition:transform .48s}.cinder:hover img{transform:scale(1.04)}}
+.night.pour{--accent:#ffd27c;--dark:#421414;background:#381217;aspect-ratio:4;width:100%}
+.pour b:before{content:"控速"}
+.pour p{color:#ffe9d3}
+.pour .pic{inset:0 0 0 30%}
+.pour .pic:after{background:linear-gradient(90deg,#381217,transparent 24%)}
+.pour img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.pour svg{position:absolute;inset:0 0 0 auto;width:60%;height:100%;filter:drop-shadow(0 4px 7px #21071266)}
+@media(max-width:780px) and (min-height:531px),(max-width:599px){.pour .pic{left:27%}.night.pour{aspect-ratio:auto}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pour svg{transition:transform .48s}.pour:hover svg{transform:scale(1.04)}}
 .lobby-ad{width:100%;margin:48px auto 0;text-align:center;font-size:12px;color:#b7bfdb}
 .lobby-ad:has(ins[data-ad-status="unfilled"]){display:none}
 footer.site-privacy a{background:none;box-shadow:none;transform:none;border-radius:0}
@@ -152,13 +161,44 @@ footer.site-privacy a:after{display:none}
 <div class="devices"><svg viewBox="0 0 28 20"><rect x="1" y="2" width="26" height="16" rx="3"/><path d="M5 6h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M5 10h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M9 14h10"/></svg>键盘<svg viewBox="0 0 15 21"><rect x="1" y="1" width="13" height="19" rx="2.5"/><path d="M6 17h3"/></svg>触屏</div>
 </header>
 <nav class="categories" aria-label="游戏分类">
-  <button type="button" data-view="all" aria-pressed="true">全部<span>29</span></button>
+  <button type="button" data-view="all" aria-pressed="true">全部<span>30</span></button>
   <button type="button" data-view="mini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10M19 0q.5 4 5 5-4.5 1-5 5-.5-4-5-5 4.5-1 5-5"/></svg>轻挑战<span>20</span></button>
-  <button type="button" data-view="arcade" aria-pressed="false">经典街机<span>9</span></button>
+  <button type="button" data-view="arcade" aria-pressed="false">经典街机<span>10</span></button>
   <span class="journey" hidden></span>
   <button type="button" class="shuffle" aria-label="随机玩一款" title="随机玩一款"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.65"/><circle cx="16" cy="8" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="8" cy="16" r="1.65"/><circle cx="16" cy="16" r="1.65"/></svg><span>随机玩一款</span></button>
 </nav>
 <section aria-label="选择游戏">
+<a class="night pour" href="./pour/" aria-label="倒酒江湖，看准指针，按住倒酒，松手收壶。开始游戏">
+  <div class="pic">
+    <img src="./pour/tavern.webp" fetchpriority="high" alt="">
+    <svg aria-hidden="true" viewBox="0 0 396 264">
+      <defs>
+        <linearGradient id="pour-glass">
+          <stop stop-color="#fef9df" stop-opacity=".78"/><stop offset=".13" stop-color="#b2efff" stop-opacity=".4"/>
+          <stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-color="#fff" stop-opacity=".25"/>
+          <stop offset="1" stop-color="#ffe9be" stop-opacity=".85"/>
+        </linearGradient>
+        <linearGradient id="pour-amber" x2="0" y2="1">
+          <stop stop-color="#fff085"/><stop offset=".25" stop-color="#ffae1d"/><stop offset=".82" stop-color="#ed630c"/><stop offset="1" stop-color="#ffbc34"/>
+        </linearGradient>
+        <path id="pour-star" d="M0-20Q2-2 15 0 2 2 0 20-2 2-15 0-2-2 0-20" fill="#fff4ae"/>
+      </defs>
+      <ellipse cx="193" cy="235" rx="93" ry="15" fill="#360a06" opacity=".56"/>
+      <path d="M116 95 131 223C133 245 253 245 255 223L270 95Z" fill="url(#pour-glass)" stroke="#fff3d6" stroke-width="4"/>
+      <ellipse cx="193" cy="95" rx="77" ry="13" fill="#fff9cc33" stroke="#fffbe5" stroke-width="4"/>
+      <path d="M129 145 138 215C140 231 246 231 248 215L257 145Z" fill="url(#pour-amber)"/>
+      <ellipse cx="193" cy="145" rx="64" ry="10" fill="#ffd944" stroke="#fff09f" stroke-width="3"/>
+      <path d="M132 110 142 192M245 180 241 209" stroke="#fff" stroke-opacity=".65" stroke-width="6" stroke-linecap="round"/>
+      <image href="./pour/bottle.svg" x="178" y="-46" width="220" height="167"/>
+      <path d="M189 69Q194 74 188 130 186 146 164 140 184 157 221 143 196 143 198 128L197 67Q193 63 189 69Z" fill="#ffb723" stroke="#fff4a5" stroke-width="2.5"/>
+      <path d="M110 145H271" stroke="#de381f" stroke-width="4" stroke-dasharray="9 5"/>
+      <path d="M11 122H85L113 145 85 168H11Z" fill="#ca281c" stroke="#ffe289" stroke-width="3" stroke-linejoin="round"/>
+      <text x="18" y="155" font-size="31" font-weight="900" fill="#fff7d8">60%</text>
+      <use href="#pour-star" x="109" y="79"/><use href="#pour-star" x="275" y="188"/>
+    </svg>
+  </div>
+  <div class="entry"><div><b>PERFECT POUR</b><h2>倒酒江湖</h2><p>按住倒酒，松手收壶</p></div><span class="play">开始游戏</span></div>
+</a>
 <a class="night cinder" href="./cinder-moon/index.html" aria-label="烬月之刃，地下城闯关，四种职业，双重觉醒。开始游戏">
   <div class="pic"><img src="./cinder-moon/cover.webp" width="1672" height="941" fetchpriority="high" alt=""></div>
   <div class="entry"><div><b>CINDER MOON</b><h2>烬月之刃</h2><p>四职业闯关 · 双重觉醒</p></div><span class="play">开始游戏</span></div>
