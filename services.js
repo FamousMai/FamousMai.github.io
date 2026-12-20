@@ -2,6 +2,7 @@
   'use strict';
   const production = location.origin === 'https://wishaigame.com';
   const measurementId = 'G-WZCK5GYWYN';
+  const baiduSiteId = '0ee1ec1c5c7438b2e3e50558090385ff';
   const storageKey = 'mai:privacy:v1';
   const footer = document.querySelector('.site-privacy');
   const ad = document.querySelector('.lobby-ad');
@@ -19,6 +20,8 @@
   }
 
   function loadScript(url, onError) {
+    const existing = Array.from(document.scripts || []).find(script => script.src === url);
+    if (existing) return existing;
     const script = document.createElement('script');
     script.async = true;
     script.src = url;
@@ -48,6 +51,22 @@
       allow_ad_personalization_signals: false
     });
     loadScript('https://www.googletagmanager.com/gtag/js?id=' + measurementId);
+
+    // Keep the same consent gate as GA4 and do not send query strings or fragments.
+    // The global guard also prevents duplicate loads if this shared file is included twice.
+    if (window.__maiBaiduAnalyticsLoaded) return;
+    window.__maiBaiduAnalyticsLoaded = true;
+    const baiduScript = document.querySelector('script[src*="hm.baidu.com/hm.js"]');
+    if (baiduScript) return;
+    window._hmt = window._hmt || [];
+    window._hmt.push(['_setAutoPageview', false]);
+    window._hmt.push(['_trackPageview', location.pathname || '/']);
+    const hm = document.createElement('script');
+    hm.async = true;
+    hm.src = 'https://hm.baidu.com/hm.js?' + baiduSiteId;
+    hm.referrerPolicy = 'strict-origin';
+    hm.dataset.maiBaiduStat = 'true';
+    document.head.append(hm);
   }
 
   function startAds() {
@@ -62,7 +81,7 @@
   function apply(choice) {
     if (!production) return;
     // Reload only the non-game pages when an already running service is revoked.
-    // In another tab with an active game, stop GA without interrupting the game.
+    // In another tab with an active game, stop future analytics without interrupting the game.
     if (analyticsLoaded && !choice?.analytics) window['ga-disable-' + measurementId] = true;
     if (footer && ((analyticsLoaded && !choice?.analytics) || (adsLoaded && !choice?.ads))) {
       location.reload();
@@ -101,7 +120,7 @@
     panel.innerHTML = `
       <div class="privacy-copy">
         <strong>由你选择</strong>
-        <div>Google 可使用 Cookie 统计访问量或在大厅展示广告。拒绝也能玩。
+        <div>Google 和百度可使用 Cookie 统计访问量，Google 也可在大厅展示广告。拒绝也能玩。
           <a href="/privacy.html">隐私说明</a>
         </div>
         <div class="privacy-options" hidden>
