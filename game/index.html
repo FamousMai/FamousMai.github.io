@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080a16">
 <meta name="google-adsense-account" content="ca-pub-7909903739221727">
-<meta name="description" content="MAI ARCADE 游戏大厅，30 款在线小游戏，支持键盘和触屏操作。在倒酒江湖练手感，进入烬月之刃挑战地下城，或体验 20 款轻挑战。">
+<meta name="description" content="MAI ARCADE 游戏大厅，31 款在线小游戏，支持键盘和触屏操作。试试扎气球 1000 和送酒杯，进入烬月之刃挑战地下城，或体验 20 款轻挑战。">
 <link rel="stylesheet" href="/privacy-controls.css">
 <script defer src="/services.js"></script>
 <title>游戏大厅 · MAI ARCADE</title>
@@ -143,6 +143,19 @@ a{border-radius:12px}
 .pour svg{position:absolute;inset:0 0 0 auto;width:60%;height:100%;filter:drop-shadow(0 4px 7px #21071266)}
 @media(max-width:780px) and (min-height:531px),(max-width:599px){.pour .pic{left:27%}.night.pour{aspect-ratio:auto}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pour svg{transition:transform .48s}.pour:hover svg{transform:scale(1.04)}}
+.night.balloon-1000{--accent:#ffe256;--dark:#562008;background:#163187}
+.balloon-1000 b:before{content:"瞄准"}
+.balloon-1000 p{color:#ecf6ff}
+.balloon-1000 .pic{background:url(./balloon-1000/lounge.webp) center/cover;display:flex;align-items:center;justify-content:center}
+.balloon-1000 .pic:after{background:linear-gradient(90deg,#163187,transparent 34%)}
+.balloon-1000 img{width:74%;height:86%;margin-left:13%;object-fit:contain;filter:drop-shadow(0 5px 6px #25127b55)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.balloon-1000 img{transition:transform .48s}.balloon-1000:hover img{transform:scale(1.05) rotate(-2deg)}}
+.night.beer-slide{--accent:#f3cf95;--dark:#271506;background:#1b100b}
+.beer-slide b:before{content:"推杯"}
+.beer-slide p{color:#fff0d4}
+.beer-slide .pic:after{background:linear-gradient(90deg,#1b100b,transparent 30%)}
+.beer-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.beer-slide img{transition:transform .48s}.beer-slide:hover img{transform:scale(1.04)}}
 .lobby-ad{width:100%;margin:48px auto 0;text-align:center;font-size:12px;color:#b7bfdb}
 .lobby-ad:has(ins[data-ad-status="unfilled"]){display:none}
 footer.site-privacy a{background:none;box-shadow:none;transform:none;border-radius:0}
@@ -161,13 +174,21 @@ footer.site-privacy a:after{display:none}
 <div class="devices"><svg viewBox="0 0 28 20"><rect x="1" y="2" width="26" height="16" rx="3"/><path d="M5 6h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M5 10h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M9 14h10"/></svg>键盘<svg viewBox="0 0 15 21"><rect x="1" y="1" width="13" height="19" rx="2.5"/><path d="M6 17h3"/></svg>触屏</div>
 </header>
 <nav class="categories" aria-label="游戏分类">
-  <button type="button" data-view="all" aria-pressed="true">全部<span>30</span></button>
+  <button type="button" data-view="all" aria-pressed="true">全部<span>31</span></button>
   <button type="button" data-view="mini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10M19 0q.5 4 5 5-4.5 1-5 5-.5-4-5-5 4.5-1 5-5"/></svg>轻挑战<span>20</span></button>
-  <button type="button" data-view="arcade" aria-pressed="false">经典街机<span>10</span></button>
+  <button type="button" data-view="arcade" aria-pressed="false">经典街机<span>11</span></button>
   <span class="journey" hidden></span>
   <button type="button" class="shuffle" aria-label="随机玩一款" title="随机玩一款"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.65"/><circle cx="16" cy="8" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="8" cy="16" r="1.65"/><circle cx="16" cy="16" r="1.65"/></svg><span>随机玩一款</span></button>
 </nav>
 <section aria-label="选择游戏">
+<a class="night balloon-1000" href="./balloon-1000/" aria-label="扎气球 1000，看准气球，点击发针。开始游戏">
+  <div class="pic"><img src="./balloon-1000/cover.webp" fetchpriority="high" alt=""></div>
+  <div class="entry"><div><b>BALLOON 1000</b><h2>扎气球 1000</h2><p>投准一针，连续扎破</p></div><span class="play">开始游戏</span></div>
+</a>
+<a class="night beer-slide" href="./beer-slide/" aria-label="送酒杯，按住蓄力，松手把酒杯推到客人面前，命中后客人会拿杯饮用。开始游戏">
+  <div class="pic"><img src="./beer-slide/cover.webp" fetchpriority="high" alt=""></div>
+  <div class="entry"><div><b>BEER SLIDE</b><h2>送酒杯</h2><p>按住蓄力，松手推杯</p></div><span class="play">开始游戏</span></div>
+</a>
 <a class="night pour" href="./pour/" aria-label="倒酒江湖，看准指针，按住倒酒，松手收壶。开始游戏">
   <div class="pic">
     <img src="./pour/tavern.webp" fetchpriority="high" alt="">
@@ -282,8 +303,6 @@ footer.site-privacy a:after{display:none}
 <div class="entry"><div><b>STAR RAID</b><h2>星阵突袭</h2><p>集结机群，激战十关首领</p></div><span class="play">开始游戏</span></div></a>
 <a style="--accent:#ff9dc8;--dark:#430e36;--tone:#3a1a3e" href="./jelly-pop/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
 <div class="entry"><div><b>JELLY POP</b><h2>果冻爆爆</h2><p>轻点同色，引爆连锁星星</p></div><span class="play">开始游戏</span></div></a>
-<a style="--accent:#ffcf82;--dark:#3d1907;--tone:#3d2531" href="./cat-stack/index.html"><div class="pic"><canvas width="1280" height="800" aria-hidden="true"></canvas></div>
-<div class="entry"><div><b>CAT STACK</b><h2>猫猫叠高高</h2><p>对准落下，叠起猫猫塔</p></div><span class="play">开始游戏</span></div></a>
 <!-- mini:start -->
 <a class="mini" data-id="macarons" style="--accent:#ffa6cc;--tone:#412349" href="./macarons/">
   <div class="pic"><img src="./macarons/cover.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="genre">整理</span><span class="cleared" hidden></span></div>

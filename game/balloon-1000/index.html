@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1615">
+  <meta name="google-adsense-account" content="ca-pub-7909903739221727">
+  <meta name="description" content="扎气球 1000。看准中线投一针，沿直线连续扎破整列气球。出手越正，飞得越远。">
+  <title>扎气球 1000 · MAI ARCADE</title>
+  <link rel="icon" href="./balloon.webp">
+  <link rel="preload" href="./balloon.webp" as="image">
+  <link rel="preload" href="./dart.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="/services.js"></script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main data-state="aiming" aria-label="扎气球 1000">
+    <canvas aria-label="飞针正对中线时，点击屏幕或按空格投出这一针"></canvas>
+    <header>
+      <div class="scoreboard">
+        <div class="total"><strong id="score">0</strong> / 1000</div>
+        <div class="best"><svg viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 8-6-1-6-8zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 4v5m-5 0h10"/></svg>最佳 <b id="best">0</b></div>
+      </div>
+      <nav>
+        <button id="sound" title="音效" aria-label="音效" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m-6 0 6-6"/></svg>
+        </button>
+        <button id="ranks" title="段位一览" aria-label="段位一览">
+          <svg viewBox="0 0 24 24"><path d="m5 12 1 9 6-3 6 3 1-9"/><circle cx="12" cy="9" r="7"/><path d="m12 5.7 1 2.1 2.4.4-1.7 1.6.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.7-1.6 2.4-.4Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button id="pause" aria-label="暂停" title="暂停" hidden><svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg></button>
+      </nav>
+    </header>
+    <a href="../#arcade" id="lobby"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>大厅</a>
+    <div id="hint">
+      <strong>对准中线，点击投针</strong>
+      <span>只投一针，越正扎得越多</span>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </main>
+  <dialog aria-labelledby="heading">
+    <button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <h2 id="heading"></h2>
+    <section id="ladder" hidden>
+      <p>一针扎破的气球数决定段位</p>
+      <ol></ol>
+    </section>
+    <section id="summary" hidden>
+      <h3></h3>
+      <div class="result">扎破 <strong id="count"></strong> 个</div>
+      <p id="stats"></p>
+      <p id="next"></p>
+    </section>
+    <button id="primary"></button>
+    <a href="../#arcade" id="exit">返回大厅</a>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100b08">
+  <meta name="google-adsense-account" content="ca-pub-7909903739221727">
+  <meta name="description" content="在深夜酒馆当一回酒保，凭手感将啤酒杯沿木吧台从左向右推到客人面前。">
+  <title>送酒杯 · MAI ARCADE</title>
+  <link rel="icon" href="./lager.webp">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="/services.js"></script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+<main data-state="ready">
+  <header>
+    <a class="tool" href="../#arcade" aria-label="返回大厅" title="返回大厅">
+      <svg viewBox="0 0 24 24"><path d="M20 12H4m8-8-8 8 8 8"/></svg>
+    </a>
+    <h1>送酒杯 <small>BEER SLIDE</small></h1>
+    <div class="stats">
+      <div>第 <b id="round">1</b> / 5 杯</div>
+      <div>得分 <b id="score">0</b></div>
+    </div>
+    <button class="tool" id="sound" aria-label="音效" aria-pressed="true" title="音效">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="on" d="M16.5 8.5q3 3.5 0 7M19 5q6 7 0 14"/><path class="off" d="m17 9 6 6m0-6-6 6"/></svg>
+    </button>
+    <button class="tool" id="restart" title="重新开始" aria-label="重新开始">
+      <svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 .9 6M4 4v6h6"/></svg>
+    </button>
+  </header>
+  <div id="scene" aria-hidden="true">
+    <div id="room"></div>
+    <img id="guest" src="./patron.webp" alt="" draggable="false">
+    <img id="guest-hand" src="./guest-hand.webp" alt="" draggable="false">
+    <div class="counter">
+      <div id="wood"><i></i><i></i><i></i></div>
+    </div>
+    <div id="coaster"></div>
+    <img id="hand" src="./hand.webp" alt="" draggable="false">
+    <div id="mug"><img src="./lager.webp" alt="" draggable="false"></div>
+  </div>
+  <div class="distance">
+    <span>目标距离</span>
+    <div><strong id="target"></strong> m</div>
+    <svg viewBox="0 0 140 10" aria-hidden="true"><path d="M0 8H137L123 1"/></svg>
+  </div>
+  <div class="controls">
+    <div class="meter">
+      <label for="power">力度</label>
+      <div class="track"><div id="fill"></div></div>
+      <output id="power" aria-live="off">0</output>
+    </div>
+    <button class="primary" id="push">
+      <span>按住蓄力，松手推杯</span><kbd>空格</kbd>
+    </button>
+    <div id="feedback" role="status" hidden>
+      <div id="verdict"></div>
+      <div>目标 <span id="goal"></span> m　滑行 <span id="actual"></span> m</div>
+      <div id="detail"></div>
+    </div>
+    <button class="primary" id="next" hidden>下一杯 →</button>
+    <button class="primary" id="again" hidden>重新开始</button>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="144" viewBox="0 0 60 144">
+  <defs>
+    <linearGradient id="steel">
+      <stop stop-color="#2c3862"/>
+      <stop offset=".22" stop-color="#8d9fbf"/>
+      <stop offset=".46" stop-color="white"/>
+      <stop offset=".58" stop-color="#a7bbd8"/>
+      <stop offset=".79" stop-color="#515272"/>
+      <stop offset="1" stop-color="#b0bedc"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#cf6f00"/>
+      <stop offset=".15" stop-color="#ffb500"/>
+      <stop offset=".32" stop-color="#fffbd3"/>
+      <stop offset=".46" stop-color="#ffdf31"/>
+      <stop offset=".65" stop-color="#ffa000"/>
+      <stop offset=".86" stop-color="#ce6500"/>
+      <stop offset="1" stop-color="#ffe957"/>
+    </linearGradient>
+    <linearGradient id="lacquer">
+      <stop stop-color="#0025bc"/>
+      <stop offset=".18" stop-color="#0760ff"/>
+      <stop offset=".35" stop-color="#47c0ff"/>
+      <stop offset=".51" stop-color="#095aff"/>
+      <stop offset=".85" stop-color="#001cbe"/>
+      <stop offset="1" stop-color="#004bff"/>
+    </linearGradient>
+    <radialGradient id="fin" cx=".46" cy=".64" r=".66">
+      <stop stop-color="#0016a8"/>
+      <stop offset=".38" stop-color="#003be6"/>
+      <stop offset=".78" stop-color="#046bff"/>
+      <stop offset=".95" stop-color="#3ccaff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <path id="blade" d="M30 70Q3 90 2.7 113C2 130 11 141 25 132L30 127Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="white" stroke="white" stroke-width="4.4">
+      <path d="M30 2L39 43Q43 44 43 48V64L39 67V80L36 132Q35 141 30 141T24 132L21 80V67L17 64V48Q17 44 21 43Z"/>
+      <use href="#blade"/>
+      <use href="#blade" transform="translate(60) scale(-1 1)"/>
+    </g>
+    <g fill="url(#fin)" stroke="#042eca" stroke-width="1.4">
+      <use href="#blade"/>
+      <use href="#blade" transform="translate(60) scale(-1 1)"/>
+    </g>
+    <path d="M6 118Q4 101 21 83Q7 103 6 118ZM39 83Q52 96 53 108Q48 95 39 83Z" fill="white"/>
+    <path d="M21.5 74L24 132Q25 141 30 141T36 132L38.5 74Z" fill="#001fc0" stroke="#001982" stroke-width="1.1"/>
+    <path d="M23 94Q19 126 30 129Q41 126 37 94Z" fill="#00128d"/>
+    <path d="M20.5 61V77Q20.5 84 26 121Q27 126 30 126T34 121Q39.5 84 39.5 77V61Z" fill="url(#lacquer)" stroke="#082dbc" stroke-width="1.4"/>
+    <path d="M21 79Q30 73 39 79" fill="none" stroke="#0427c3" stroke-width="2"/>
+    <path d="M22 79Q28 76 35 78M26 70V74" fill="none" stroke="#9fefff" stroke-width="1.5"/>
+    <path d="M25 82L29 116L27 81Z" fill="white" opacity=".71"/>
+    <path d="M30 1Q24 27 20.5 49H39.5Q36 27 30 1Z" fill="url(#steel)" stroke="#424775" stroke-width="1.1"/>
+    <path d="M30 3L25 43H28Z" fill="white"/>
+    <path d="M17 48Q17 42 30 42T43 48V63Q43 67 39.5 69Q38 64 30 64T20.5 69Q17 67 17 63Z" fill="url(#brass)" stroke="#ab5500" stroke-width="1.4"/>
+    <path d="M17.5 58Q19 53 30 53T42.5 58M18 65Q20 61 30 61T42 65" stroke="#b15a00" stroke-width="1.7" fill="none"/>
+    <path d="M18 59Q20 54 30 54T42 59M22 46Q28 42.5 38 45" stroke="#fff6a3" stroke-width="1.6" fill="none"/>
+    <path d="M24 47L28 46V51H24Z" fill="white"/>
+  </g>
+</svg>
